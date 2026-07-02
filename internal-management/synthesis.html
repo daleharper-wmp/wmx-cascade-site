@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WMP Creative — Internal Management Synthesis</title>
+<meta name="generator" content="scripts/synthesis/render_cascade_site.py">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="container">
+<header class="site-header"><div class="row"><div class="brand-stack"><span class="brand-name">WMP Creative</span><span class="brand-sub">Communication Intelligence Platform — Cascade output binder</span></div><nav class="audience-switcher"><a href="../index.html">Overview</a><a href="../internal-management/index.html" class="active">Internal Management</a><a href="../future-employer-buyer/index.html">Future Employer / Buyer</a><a href="../plain-audience/index.html">Plain Audience</a></nav></div></header><nav class="variant-tabs"><a href="index.html">Audience overview</a><a href="synthesis.html" class="active">Synthesis</a><a href="appendix.html">Appendix</a><a href="faq.html">FAQ</a><a href="integrated.html">Integrated Document</a><a href="print.html">Single-page (print)</a></nav><h1>{{company_name}} Communication Intelligence Platform — Internal Management Synthesis</h1>
+<div class="doc-meta"><strong>Audience:</strong> Internal Management · <strong>Variant:</strong> Synthesis<br><strong>Generated:</strong> 2026-07-02 09:15 UTC · <strong>Word count:</strong> 4,338 · <strong>Cost:</strong> £0 (Claude Max subscription)<br><strong>Source markdown:</strong> <code>docs/syntheses/2026-07-01/internal-management-synthesis.md</code></div>
+<nav class="toc"><div class="toc-title">Contents</div><div class="toc">
+<ul>
+<li><a href="#1-the-investment-thesis-at-a-glance">1. The investment thesis at a glance</a></li>
+<li><a href="#2-the-platforms-competitive-position">2. The platform's competitive position</a></li>
+<li><a href="#3-cost-trajectory">3. Cost trajectory</a></li>
+<li><a href="#4-risk-envelope">4. Risk envelope</a></li>
+<li><a href="#5-measurement">5. Measurement</a></li>
+<li><a href="#6-team-wide-deployment-narrative">6. Team-wide deployment narrative</a></li>
+<li><a href="#7-the-five-canonical-audiences-and-what-management-gets">7. The five canonical audiences and what management gets</a></li>
+<li><a href="#8-strategic-catalogue-cross-reference">8. Strategic catalogue cross-reference</a></li>
+<li><a href="#9-limitations-honestly-stated">9. Limitations honestly stated</a></li>
+<li><a href="#10-futures">10. Futures</a></li>
+<li><a href="#11-sister-documents">11. Sister documents</a></li>
+<li><a href="#12-provenance">12. Provenance</a></li>
+</ul>
+</div>
+</nav>
+<main class="content">
+<h1 id="company_name-communication-intelligence-platform-internal-management-synthesis"><a class="toclink" href="#company_name-communication-intelligence-platform-internal-management-synthesis">{{company_name}} Communication Intelligence Platform — Internal Management Synthesis</a></h1>
+<p>{{company_name}} now has a working intelligence platform, built on its own data, that makes the BD function measurable, scalable, and compounding.</p>
+<p>Built from {{company_name}}'s own communications corpus — emails, LinkedIn conversations, CRM history, web visits — the platform is in single-operator validation phase today: approximately 36,000 classified communication records, approximately 200,000 resolved contact identities across five data channels, and 1,413 relationship narratives covering 1,279 active contacts. The decisions taken in the next twelve months about team-wide deployment, autonomous operating scope, and investment sequencing will determine whether {{company_name}} compounds this intelligence advantage or contains it to one person's bandwidth.</p>
+<p><strong>What this is:</strong> An internal management synthesis of the {{company_name}} Communication Intelligence Platform — covering the investment case, competitive position, cost trajectory, risk envelope, measurement approach, and deployment roadmap, calibrated for leadership making investment and deployment decisions.
+<strong>Where it sits:</strong> The intelligence and communications infrastructure underpinning {{company_name}}'s {{domain_context}} BD function — integrating with and extending existing tooling (Daylite, LinkedIn, Outlook, Google Analytics, Dropbox) rather than replacing it.
+<strong>Problem it solves:</strong> {{company_name}}'s BD activity has accumulated across multiple channels without a unified view, without structured analysis, and without the capacity to act on that history at scale. The platform resolves all three.
+<strong>Value claim:</strong> Multi-channel relationship intelligence that emulates at scale what no individual could achieve alone — growing in value as the corpus deepens, as the team expands onto the platform, and as autonomous operating scope is extended.</p>
+<hr />
+<h2 id="1-the-investment-thesis-at-a-glance"><a class="toclink" href="#1-the-investment-thesis-at-a-glance">1. The investment thesis at a glance</a></h2>
+<p>The investment here is not in a software licence. It is in purpose-built infrastructure — designed around {{company_name}}'s own data, {{company_name}}'s own relationships, and {{company_name}}'s own BD method — that no vendor could replicate because the relationship history it is built on is proprietary and cannot be bought.</p>
+<p>The platform was built over approximately eighteen months by {{operator_name}} ({{operator_role}}), with AI-assisted development tooling throughout. The ongoing infrastructure cost is approximately £20 per month at single-operator validation phase scale. There is no licensing fee. There is no vendor dependency on the core intelligence layer.</p>
+<p><strong>What is built and operational today</strong></p>
+<p>Approximately 36,000 communication records classified across five channels — email (inbound and outbound), LinkedIn, phone, and website — each against a 72-field output schema. Approximately 200,000 contact identities resolved across sources into a single canonical registry: approximately 17,000 distinct individuals identified from those identifiers, with 17 unresolved. 1,413 structured relationship narratives — 907 recent synopses and 506 relationship-origin accounts — covering 1,279 active contacts. Pipeline C generating re-engagement communication drafts from relationship-state signals, currently in draft-review mode with live autonomous dispatch gated on filed graduation criteria.</p>
+<p>The three production pipelines each decompose into defined stages. Pipeline A (classification) — which feeds the unified communications table that all downstream intelligence reads from — is illustrated here:</p>
+<pre><code class="language-mermaid">flowchart TD
+  %% Style definitions
+  classDef stage fill:#E0F2E9,stroke:#2E8B57,stroke-width:2px,color:#000
+  classDef script fill:#FFF,stroke:#666,stroke-width:1px,color:#000
+  classDef table fill:#F0F8FF,stroke:#4682B4,stroke-width:2px,color:#000
+  classDef view fill:#FFF5EE,stroke:#FF8C00,stroke-width:2px,color:#000
+  classDef prompt fill:#FAF0E6,stroke:#8B4513,stroke-width:1px,color:#000
+
+  subgraph pipeline_a_a_ingest[&quot;Ingest&quot;]
+    a_ingest_email_contact_ingest_py[&quot;email_contact_ingest.py&quot;]:::script
+    a_ingest_sheet_discovery_py[&quot;sheet_discovery.py&quot;]:::script
+    a_ingest_bigquery_sync_py[&quot;bigquery_sync.py&quot;]:::script
+    a_ingest_tbl_raw_email_contacts[(&quot;raw_email_contacts&quot;)]:::table
+    a_ingest_tbl_raw_email_messages[(&quot;raw_email_messages&quot;)]:::table
+  end
+  class pipeline_a_a_ingest stage
+
+  subgraph pipeline_a_a_pre_llm[&quot;Pre-LLM filters&quot;]
+    a_pre_llm_legal_boilerplate_filter_py[&quot;legal_boilerplate_filter.py&quot;]:::script
+    a_pre_llm_content_optimiser_py[&quot;content_optimiser.py&quot;]:::script
+    a_pre_llm_batch_assembler_py[&quot;batch_assembler.py&quot;]:::script
+  end
+  class pipeline_a_a_pre_llm stage
+
+  subgraph pipeline_a_a_llm[&quot;LLM classification&quot;]
+    a_llm_llm_api_tool_py[&quot;llm_api_tool.py&quot;]:::script
+    a_llm_run_parallel_parity_orchestration_py[&quot;run_parallel_parity_orchestration.py&quot;]:::script
+    a_llm_website_deterministic_classifier_py[&quot;website_deterministic_classifier.py&quot;]:::script
+  end
+  class pipeline_a_a_llm stage
+
+  subgraph pipeline_a_a_post_llm[&quot;Post-LLM enrichment + guardrails&quot;]
+    a_post_llm_email_automation_filter_py[&quot;email_automation_filter.py&quot;]:::script
+    a_post_llm_pipeline_tool_py[&quot;pipeline_tool.py&quot;]:::script
+  end
+  class pipeline_a_a_post_llm stage
+
+  subgraph pipeline_a_a_write[&quot;Sheets push + BQ load&quot;]
+    a_write_pipeline_tool_py[&quot;pipeline_tool.py&quot;]:::script
+    a_write_push_results_to_bigquery_py[&quot;push_results_to_bigquery.py&quot;]:::script
+    a_write_wmx_push_sheets_from_local_py[&quot;wmx_push_sheets_from_local.py&quot;]:::script
+    a_write_tbl_all_channels[(&quot;all_channels&quot;)]:::table
+  end
+  class pipeline_a_a_write stage
+
+  subgraph pipeline_a_a_retry[&quot;Tier 1-4 retry chain&quot;]
+    a_retry_wmx_retry_cleanup_py[&quot;wmx_retry_cleanup.py&quot;]:::script
+  end
+  class pipeline_a_a_retry stage
+
+  pipeline_a_a_ingest --&gt; pipeline_a_a_pre_llm
+  pipeline_a_a_pre_llm --&gt; pipeline_a_a_llm
+  pipeline_a_a_llm --&gt; pipeline_a_a_post_llm
+  pipeline_a_a_post_llm --&gt; pipeline_a_a_write
+  pipeline_a_a_write --&gt; pipeline_a_a_retry
+</code></pre>
+<p>Pipeline A feeds the <code>all_channels</code> table — the unified communication record that Pipelines B and C read from. Pipeline B queries that record to generate relationship narratives per contact. Pipeline C reads those narratives to generate re-engagement communication drafts. The three pipelines together constitute the intelligence-to-action chain.</p>
+<p><strong>What is designed but not yet built</strong></p>
+<p>Mode 3 (persistent industry scanning), Pipeline C v2 (four-stage autonomous dispatch), and the Looker Studio reporting dashboard are specified but unbuilt. The investment thesis does not depend on these delivering by a particular date. They are the natural next phase of a compounding system — not prerequisites for the value already in hand.</p>
+<p><strong>The ROI shape</strong></p>
+<p>The platform does not convert at a single milestone. It compounds. Each new communication record enriches the relationship corpus. Each new narrative makes the briefing layer more accurate. Each contact resolved across sources adds to the identity graph. The question for leadership is not "when does this pay for itself" — it is "how quickly does {{company_name}} want to move from single-operator validation to full team-wide operation."</p>
+<hr />
+<h2 id="2-the-platforms-competitive-position"><a class="toclink" href="#2-the-platforms-competitive-position">2. The platform's competitive position</a></h2>
+<p>The conventional BD function operates sequentially. A person researches a contact, drafts a message, sends it, waits, and manually tracks what was said. At a moderate volume of active contacts, this is a bottleneck. At the volumes {{company_name}}'s BD programme now operates — thousands of contacts across multiple concurrent campaigns — manual tracking is not a bottleneck. It is an impossibility.</p>
+<p>Most teams confronting this problem buy a CRM with an AI feature added, or adopt an outreach automation tool that sends templated sequences. Neither addresses the underlying constraint: communication without relationship context is noise, and no automation infrastructure changes that if the underlying relationship data is not structured, resolved, and queryable.</p>
+<p>The {{company_name}} platform is built differently. Its foundation is not automation — it is a unified, cross-channel relationship intelligence layer, built from communications {{company_name}} has already had with people it already knows. Everything built on top of that layer — campaign orchestration, narrative generation, communication drafting — draws on that history rather than starting from a cold list.</p>
+<p><strong>Proprietary corpus.</strong> No vendor can replicate the intelligence built from {{company_name}}'s own communication history. The contact resolution layer — mapping approximately 200,000 identifiers across email, LinkedIn, phone, and CRM to approximately 17,000 distinct individuals, with 55 unit tests covering all six resolution-priority levels — represents accumulated knowledge about how {{company_name}}'s network actually looks, independent of any vendor's database.</p>
+<p><strong>Identity resolution depth.</strong> Most CRM systems resolve identity by email address alone. The platform's six-priority waterfall — LinkedIn member ID, LinkedIn URL, email, phone, name-plus-company fuzzy match, domain — means a contact who appears across multiple channels or under a changed company affiliation is still recognised as the same person. That continuity is the difference between a relationship history and a collection of disconnected records.</p>
+<p><strong>Architecture that compounds.</strong> Off-the-shelf tools have a fixed capability ceiling. The {{company_name}} platform is purpose-built and extensible. Every new communication record strengthens the corpus. Every new operator added contributes their relationship history to the shared intelligence layer. Every new pipeline stage adds capability to the same underlying infrastructure without replacing what came before.</p>
+<p>Pipeline B demonstrates what that relationship depth enables. It queries four analytical views — contact profile, sequenced timeline, engagement scoring, response pairs — assembles a structured context per contact, calls a frontier language model, and writes a narrative to the intelligence store. That four-stage pattern replaces what would otherwise be thirty minutes of manual research per contact, running continuously across the full corpus:</p>
+<pre><code class="language-mermaid">flowchart TD
+  %% Style definitions
+  classDef stage fill:#E0F2E9,stroke:#2E8B57,stroke-width:2px,color:#000
+  classDef script fill:#FFF,stroke:#666,stroke-width:1px,color:#000
+  classDef table fill:#F0F8FF,stroke:#4682B4,stroke-width:2px,color:#000
+  classDef view fill:#FFF5EE,stroke:#FF8C00,stroke-width:2px,color:#000
+  classDef prompt fill:#FAF0E6,stroke:#8B4513,stroke-width:1px,color:#000
+
+  subgraph pipeline_b_b_view_read[&quot;BQ view context fetch&quot;]
+    b_view_read_view_v_contact_profile[(&quot;v_contact_profile&quot;)]:::view
+    b_view_read_view_v_sequenced_timeline[(&quot;v_sequenced_timeline&quot;)]:::view
+    b_view_read_view_v_engagement_scoring[(&quot;v_engagement_scoring&quot;)]:::view
+    b_view_read_view_v_response_pairs[(&quot;v_response_pairs&quot;)]:::view
+  end
+  class pipeline_b_b_view_read stage
+
+  subgraph pipeline_b_b_prompt[&quot;Prompt assembly&quot;]
+    b_prompt_pipeline_b_narrative_py[&quot;pipeline_b_narrative.py&quot;]:::script
+    b_prompt_prompt_recent_synopsis_md([&quot;recent_synopsis.md&quot;]):::prompt
+    b_prompt_prompt_relationship_origin_md([&quot;relationship_origin.md&quot;]):::prompt
+  end
+  class pipeline_b_b_prompt stage
+
+  subgraph pipeline_b_b_llm[&quot;LLM narrative call&quot;]
+    b_llm_pipeline_b_narrative_py[&quot;pipeline_b_narrative.py&quot;]:::script
+  end
+  class pipeline_b_b_llm stage
+
+  subgraph pipeline_b_b_write[&quot;derived_intelligence write&quot;]
+    b_write_pipeline_b_narrative_py[&quot;pipeline_b_narrative.py&quot;]:::script
+    b_write_tbl_derived_intelligence[(&quot;derived_intelligence&quot;)]:::table
+  end
+  class pipeline_b_b_write stage
+
+  pipeline_b_b_view_read --&gt; pipeline_b_b_prompt
+  pipeline_b_b_prompt --&gt; pipeline_b_b_llm
+  pipeline_b_b_llm --&gt; pipeline_b_b_write
+</code></pre>
+<p>The breadth of data flowing into and across the platform spans every active channel and drives all three production pipelines:</p>
+<pre><code class="language-mermaid">graph LR
+  script__scripts_bigquery_sync_py(&quot;scripts/bigquery_sync.py&quot;)
+  script__scripts_bigquery_writer_py(&quot;scripts/bigquery_writer.py&quot;)
+  script__scripts_contact_resolution_py(&quot;scripts/contact_resolution.py&quot;)
+  script__scripts_daylite_api_config_py(&quot;scripts/daylite_api_config.py&quot;)
+  script__scripts_daylite_api_ingest_py(&quot;scripts/daylite_api_ingest.py&quot;)
+  script__scripts_daylite_client_py(&quot;scripts/daylite_client.py&quot;)
+  script__scripts_daylite_connectivity_check_py(&quot;scripts/daylite_connectivity_check.py&quot;)
+  script__scripts_daylite_docs_scrape_py(&quot;scripts/daylite_docs_scrape.py&quot;)
+  script__scripts_daylite_endpoint_discovery_py(&quot;scripts/daylite_endpoint_discovery.py&quot;)
+  script__scripts_daylite_shapes_py(&quot;scripts/daylite_shapes.py&quot;)
+  script__scripts_daylite_token_store_py(&quot;scripts/daylite_token_store.py&quot;)
+  script__scripts_email_contact_ingest_py(&quot;scripts/email_contact_ingest.py&quot;)
+  script__scripts_high_volume_profile_scraper_py(&quot;scripts/high_volume_profile_scraper.py&quot;)
+  script__scripts_legal_boilerplate_filter_py(&quot;scripts/legal_boilerplate_filter.py&quot;)
+  script__scripts_lh2_csv_ingest_py(&quot;scripts/lh2_csv_ingest.py&quot;)
+  script__llm_api_tool_py[&quot;llm_api_tool.py&quot;]
+  script__scripts_batch_assembler_py[&quot;scripts/batch_assembler.py&quot;]
+  script__scripts_bigquery_query_py[&quot;scripts/bigquery_query.py&quot;]
+  script__scripts_bq_pivot_query_py[&quot;scripts/bq_pivot_query.py&quot;]
+  script__scripts_content_optimiser_py[&quot;scripts/content_optimiser.py&quot;]
+  script__scripts_email_automation_filter_py[&quot;scripts/email_automation_filter.py&quot;]
+  script__scripts_pipeline_tool_py[&quot;scripts/pipeline_tool.py&quot;]
+  script__scripts_website_deterministic_classifier_py[&quot;scripts/website_deterministic_classifier.py&quot;]
+  script__scripts_wmx_retry_cleanup_py[&quot;scripts/wmx_retry_cleanup.py&quot;]
+  script__scripts_zoominfo_workflows_wmp_campaign_first_pass_preview_py[&quot;scripts/zoominfo/workflows/wmp_campaign_first_pass_preview.py&quot;]
+  script__scripts_binder_pipeline_finalize_audience_synthesis_py([&quot;scripts/binder_pipeline/finalize_audience_synthesis.py&quot;])
+  script__scripts_compile_documentation_binder_py([&quot;scripts/compile_documentation_binder.py&quot;])
+  script__scripts_compile_master_document_py([&quot;scripts/compile_master_document.py&quot;])
+  script__scripts_pipeline_b_narrative_py([&quot;scripts/pipeline_b_narrative.py&quot;])
+  script__scripts_pipeline_c_comms_py([&quot;scripts/pipeline_c_comms.py&quot;])
+  script__scripts_synthesis_render_cascade_site_py([&quot;scripts/synthesis/render_cascade_site.py&quot;])
+  script__scripts_synthesis_render_synthesis_html_py([&quot;scripts/synthesis/render_synthesis_html.py&quot;])
+  script__scripts_synthesis_render_synthesis_pdf_py([&quot;scripts/synthesis/render_synthesis_pdf.py&quot;])
+  script__scripts_telegram_notify_sh([&quot;scripts/telegram/notify.sh&quot;])
+  script__scripts_wmx_push_sheets_from_local_py([&quot;scripts/wmx_push_sheets_from_local.py&quot;])
+  script__llm_api_tool_py --&gt; script__scripts_pipeline_tool_py
+  script__llm_api_tool_py --&gt; script__scripts_run_parallel_parity_orchestration_py
+  script__scripts_batch_assembler_py --&gt; script__llm_api_tool_py
+  script__scripts_content_optimiser_py --&gt; script__scripts_batch_assembler_py
+  script__scripts_legal_boilerplate_filter_py --&gt; script__scripts_content_optimiser_py
+  script__scripts_daylite_api_config_py --&gt; script__scripts_daylite_api_ingest_py
+  script__scripts_daylite_client_py --&gt; script__scripts_daylite_api_ingest_py
+  script__scripts_daylite_shapes_py --&gt; script__scripts_daylite_api_ingest_py
+  script__scripts_daylite_token_store_py --&gt; script__scripts_daylite_client_py
+  script__scripts_daylite_client_py --&gt; script__scripts_daylite_connectivity_check_py
+  script__scripts_daylite_client_py --&gt; script__scripts_daylite_endpoint_discovery_py
+  script__scripts_email_automation_filter_py --&gt; script__scripts_pipeline_tool_py
+  script__scripts_phantombuster_client_py --&gt; script__scripts_high_volume_profile_scraper_py
+  script__scripts_linkedin_ingestion_discovery_discover_py --&gt; script__scripts_linkedin_ingestion_cli_py
+  script__scripts_linkedin_ingestion_load_loader_py --&gt; script__scripts_linkedin_ingestion_ingest_from_bq_py
+  script__scripts_pipeline_tool_py --&gt; script__scripts_run_parallel_parity_orchestration_py
+  script__scripts_website_deterministic_classifier_py --&gt; script__llm_api_tool_py
+  script__scripts_pipeline_tool_py --&gt; script__scripts_wmx_push_sheets_from_local_py
+  script__llm_api_tool_py --&gt; script__scripts_wmx_retry_cleanup_py
+</code></pre>
+<p>Every script in this map is either ingesting, transforming, or delivering intelligence downstream. Nothing here is a bought-in connector. Everything was built for {{company_name}}'s specific data landscape.</p>
+<hr />
+<h2 id="3-cost-trajectory"><a class="toclink" href="#3-cost-trajectory">3. Cost trajectory</a></h2>
+<p><strong>Current infrastructure spend: £19.21 per month</strong> at single-operator validation phase (30-day measurement window, 2026-06-01 to 2026-06-30).</p>
+<pre><code class="language-mermaid">flowchart LR
+  classDef root fill:#FFD700,stroke:#B8860B,stroke-width:3px,color:#000
+  classDef svc fill:#E0F2E9,stroke:#2E8B57,stroke-width:2px,color:#000
+  PLATFORM[&quot;Platform GCP cost&lt;br/&gt;£19.21 / 30d&quot;]:::root
+  svc_Cloud_Run[&quot;Cloud Run&lt;br/&gt;£13.75 (72%)&quot;]:::svc
+  PLATFORM --&gt; svc_Cloud_Run
+  svc_Gemini_API[&quot;Gemini API&lt;br/&gt;£2.85 (15%)&quot;]:::svc
+  PLATFORM --&gt; svc_Gemini_API
+  svc_Cloud_Scheduler[&quot;Cloud Scheduler&lt;br/&gt;£1.50 (8%)&quot;]:::svc
+  PLATFORM --&gt; svc_Cloud_Scheduler
+  svc_Secret_Manager[&quot;Secret Manager&lt;br/&gt;£0.66 (3%)&quot;]:::svc
+  PLATFORM --&gt; svc_Secret_Manager
+  svc_BigQuery[&quot;BigQuery&lt;br/&gt;£0.25 (1%)&quot;]:::svc
+  PLATFORM --&gt; svc_BigQuery
+</code></pre>
+<p>Cloud Run (the three always-on services: LinkedIn data receiver, Dropbox connector, Telegram bot) accounts for 72% of infrastructure spend. BigQuery — despite holding approximately 36,000 classified records, approximately 200,000 contact identifiers, and 1,413 narratives across six datasets — accounts for 1.3% of the total. That reflects the architecture's cost discipline: BigQuery is used for structured storage and batch query, not continuous streaming.</p>
+<p><strong>LLM processing cost per record</strong></p>
+<p>Each Pipeline A classification record costs less than £0.0001 at current batch-API rates. The batch-mode architecture delivers approximately 50% cost reduction versus single-record API calls on Claude and OpenAI. The website-channel deterministic classifier bypasses the LLM call entirely for website traffic, achieving 88.5% classification agreement at zero per-call cost. At approximately 36,000 records classified to date, total cumulative LLM classification spend is in the low tens of pounds.</p>
+<p><strong>What changes at team-wide deployment</strong></p>
+<p>Infrastructure costs scale modestly as operators are added. Cloud Run autoscales; BigQuery query costs scale with volume but remain negligible relative to personnel costs at current query patterns. The principal scaling cost is LLM API usage — Pipeline B narrative generation runs per contact and Pipeline C drafting runs per re-engagement candidate. As the corpus expands across multiple operators, these costs increase in proportion to contact volume and outreach cadence.</p>
+<p>The architecture was designed with this in mind. Batch5 API mode, cost-ceiling enforcement on the binder pipeline (default $3 per run), and the deterministic classifier are all deliberate cost-control decisions made at build time, not retrofitted.</p>
+<p><strong>No vendor licensing</strong></p>
+<p>The platform carries no per-seat fee, no per-contact enrichment cost beyond ZoomInfo (already in use), and no escalating tier pricing. Cost is infrastructure plus API usage — both queryable, monitorable, and bounded by the platform's own ceiling enforcement. At illustrative ten-operator scale (single-operator validation phase; designed to scale), monthly spend would be in the low hundreds of pounds, not thousands — a materially different cost profile from enterprise CRM or outreach automation SaaS.</p>
+<hr />
+<h2 id="4-risk-envelope"><a class="toclink" href="#4-risk-envelope">4. Risk envelope</a></h2>
+<p><strong>GDPR and data handling</strong></p>
+<p>The platform processes personal data — email addresses, LinkedIn profiles, contact details, communication content. The design reflects this throughout.</p>
+<p>Sensitivity classification applies four tiers — unrestricted, internal_only, confidential, restricted — as a computed column across the unified communications view. Restricted records do not surface in CRM queues, re-engagement candidates, or briefing outputs. The Exclusion Register provides dual-surface suppression: version-controlled TOML rules for stable categories (known opt-outs, GDPR-flagged contacts, free email domains) plus a BigQuery dynamic table for in-flight additions. Email content passes through a legal boilerplate filter before any language model processes it.</p>
+<p>Data is processed within GCP's Europe West 2 region (London). Data is not transferred to third-party services beyond the LLM API calls used for classification and narrative generation.</p>
+<p><strong>Outstanding gap</strong>: Multi-mailbox email ingestion requires explicit M365 admin consent, currently pending for the confidential client mailbox. Until resolved, only {{operator_name}}'s mailbox is ingested.</p>
+<p><strong>Vendor and credential dependency</strong></p>
+<p>The platform depends on a defined set of external services: GCP (BigQuery, Cloud Run, Cloud Scheduler), Anthropic/OpenAI/Google for LLM API calls, PhantomBuster for LinkedIn data extraction, Microsoft Graph API for email ingestion, Mailgun for email dispatch, and ZoomInfo for contact enrichment.</p>
+<p>The LLM layer is provider-agnostic — four providers are supported interchangeably, so a rate-limit or outage on one does not halt the pipeline. PhantomBuster is the highest-dependency external service for LinkedIn data; the safety manager enforces daily caps, consecutive-failure auto-pause, and 13 canonical LinkedIn error substrings to protect account health.</p>
+<p><strong>Single-operator risk and succession</strong></p>
+<p>{{operator_name}} is the primary builder, operator, and the primary holder of operational knowledge of how the platform functions. This is the most significant risk on the register.</p>
+<p>It is also the risk the platform's own documentation infrastructure most directly addresses: 88 source-of-truth capability documents, 45 queued and 15 resolved architectural decisions, 65 knowledge surface entries, and a governance loop that generates a daily briefing and a weekly status document from the platform's own activity. Operational knowledge is not purely in one person's head — it is documented, versioned, and accessible.</p>
+<p>The documentation infrastructure does not make the platform immune to key-person risk. It does mean that a new operator onboarding inherits a documented system, not a tribal knowledge problem. Succession planning for the platform is a decision for leadership to take actively, not defer indefinitely. Getting to team-wide deployment is the most direct mitigation.</p>
+<p><strong>Cost escalation risk</strong></p>
+<p>At current scale, monthly cost is bounded and monitored. The risk of unexpected escalation exists primarily through LLM API usage if pipeline runs are triggered at much greater volume than current cadence, or if a future pipeline stage adds a new LLM call per record without a cost model review. The daily governance loop monitors cost surfaces; the morning refresh step validates that foundation-protected tables have not had expiry settings altered. These are application-level governance checks. GCP-level billing alerts are a gap that should be closed as a housekeeping action.</p>
+<hr />
+<h2 id="5-measurement"><a class="toclink" href="#5-measurement">5. Measurement</a></h2>
+<p><strong>What is instrumented today</strong></p>
+<p>The daily morning refresh (17 steps) checks data pipeline health, validates foundation-protected table integrity, and produces a briefing email dispatched at 08:00 UTC each morning. The briefing system has been operational since April 2026.</p>
+<p>Concrete metrics available today:</p>
+<p>Pipeline A (classification)
+Records classified: approximately 36,000
+Channels covered: 5 (email_inbox, email_sent, linkedin, phone, website)
+Classification fields extracted per record: 72</p>
+<p>Pipeline B (relationship narratives)
+Narratives generated: 1,413 (907 recent_synopsis + 506 relationship_origin)
+Unique contacts covered: 1,279
+Duplicate records: zero</p>
+<p>Contact Hub (identity resolution)
+Contact identifiers resolved: approximately 200,000
+Distinct individuals identified: approximately 17,000
+Unresolved identifiers: 17</p>
+<p>Campaign engine (Mode 2 — industry persona targeting)
+Pharma rubric iterations completed: v1.0 → v1.1 → v1.2
+Sub-rubric pack closed: yes (May 2026)
+End-to-end harvest validation completed: 20 aerospace/defence profiles</p>
+<p><strong>What success looks like per pipeline</strong></p>
+<p>For Pipeline A: classification accuracy sufficient to maintain relationship-signal integrity. No automated accuracy metric is currently in place; spot-check and manual override are the current quality controls.</p>
+<p>For Pipeline B: narrative freshness. A staleness query surfaces contacts whose synopsis is out of date; Pipeline B re-runs selectively on those contacts. The metric that matters at team-wide deployment is the proportion of active contacts with a narrative current enough to inform that day's outreach.</p>
+<p>For Pipeline C: in the current draft-only phase, quality is an operator-review judgement — are drafts consistently good enough to send without heavy editing? The metric that matters at full autonomous dispatch is response rate against a manually drafted baseline.</p>
+<p>For the contact hub: resolution rate — the proportion of incoming identifiers that resolve to an existing canonical contact rather than creating a new one. At 98.5% of identifiers in the <code>li_&lt;hash&gt;</code> anchor format, the LinkedIn-heavy ingestion currently dominates. Cross-channel resolution quality improves as email and CRM data volumes grow.</p>
+<p><strong>What is held until larger sample sizes accrue</strong></p>
+<p>Per-pipeline cost attribution (requiring 30+ days of billing data post-label application), trend analysis on campaign response rates, and per-operator performance comparison all require more data and longer operating cadence than single-operator validation phase provides. These are the metrics that become meaningful at team-wide deployment.</p>
+<hr />
+<h2 id="6-team-wide-deployment-narrative"><a class="toclink" href="#6-team-wide-deployment-narrative">6. Team-wide deployment narrative</a></h2>
+<p>The path from single-operator to team-wide is a deployment question, not an architectural one. The infrastructure is ready. The decisions are about timing, sequence, and investment.</p>
+<p><strong>What team-wide deployment looks like</strong></p>
+<p>Each BD team member contributes their communication history to the shared relationship corpus. Their LinkedIn accounts feed into the PhantomBuster orchestration chain — currently configured for five users, with per-account safety enforcement independent of other accounts. Their Outlook mailboxes feed into the email ingestion pipeline (M365 admin consent required per mailbox). Their Daylite CRM activity flows into the intelligence layer.</p>
+<p>The identity resolution layer resolves across all operators' data simultaneously. A contact who has spoken with {{operator_name}} over email and with another team member over LinkedIn appears as one resolved entity in the shared corpus, with both interaction histories visible in the relationship timeline.</p>
+<p>Pipeline B narratives become a shared briefing resource. Any team member preparing for a call with a contact in the corpus receives a context brief drawn from the full team's interaction history — not just their own — making relationship continuity a system property rather than a memory exercise.</p>
+<p>Pipeline C communication drafts, once Pipeline C v2 is built and calibrated, operate on per-sender persona models. Each team member's communications are drafted in their voice, grounded in their relationship context, dispatched under their identity — while drawing on a shared intelligence layer that no individual could maintain alone.</p>
+<p><strong>The campaign engine in practice</strong></p>
+<p>The campaign engine's two primary operating modes — trade show targeting and industry persona targeting — each feed into a shared qualification and outreach infrastructure. The operator is explicitly in the loop at every consequential gate: title-list approval, cohort review, final cohort approval before outreach fires at scale. LLM proposals are inputs to operator decisions, not substitutes for them.</p>
+<pre><code class="language-mermaid">flowchart TD
+    %% Style definitions
+    classDef operator fill:#FFE5B4,stroke:#FF8C00,stroke-width:2px,color:#000
+    classDef auto fill:#E0F2E9,stroke:#2E8B57,stroke-width:2px,color:#000
+    classDef llm fill:#E6E6FA,stroke:#6A5ACD,stroke-width:2px,color:#000
+    classDef roadmap fill:#FFF0F5,stroke:#C71585,stroke-width:2px,stroke-dasharray: 5 5,color:#000
+    classDef shared fill:#F0F8FF,stroke:#4682B4,stroke-width:2px,color:#000
+
+    START([Operator wants to run a campaign]):::operator
+    START --&gt; MODE_CHOICE{Which entry pattern?}
+
+    %% Mode 1 — Trade Show Targeting
+    MODE_CHOICE --&gt;|Trade show| M1_1[1.1 Identify show + URL]:::operator
+    M1_1 --&gt; M1_2[1.2 Scrape exhibitor list]:::auto
+    M1_2 --&gt; M1_3[1.3 Domain enrichment via JSON-LD]:::auto
+    M1_3 --&gt; M1_4[1.4 Past-contact fuzzy match]:::auto
+    M1_4 --&gt; M1_5[1.5 LLM website-judgement per company]:::llm
+    class M1_5 roadmap
+    M1_5 --&gt; M1_6[1.6 Ranked hit list for show colleague]:::operator
+    class M1_6 roadmap
+    M1_6 --&gt; CONVERGE
+
+    %% Mode 2 — Industry Persona Targeting
+    MODE_CHOICE --&gt;|Industry persona| M2_1[2.1 Campaign brief]:::operator
+    M2_1 --&gt; M2_2[2.2 LLM title research]:::llm
+    M2_2 --&gt; M2_3[2.3 INCLUDE/Borderline/EXCLUDE proposal review]:::operator
+    M2_3 --&gt;|approve| M2_4[2.4 Duplicate Sales Nav Sheet]:::auto
+    M2_3 --&gt;|refine| M2_2
+    M2_4 --&gt; M2_5[2.5 populate_sheet_from_brief]:::auto
+    M2_5 --&gt; M2_6[2.6 Operator pastes fresh seed URL]:::operator
+    M2_6 --&gt; M2_7[2.7 Sheet composes Sales Nav URL]:::auto
+    M2_7 --&gt; M2_8[2.8 PB Search Export harvest]:::auto
+    M2_8 --&gt; M2_9[2.9 PB Bulk Profile enrichment]:::auto
+    M2_9 --&gt; M2_10[2.10 harvest_bulk_profile_results lands in BQ]:::auto
+    M2_10 --&gt; M2_11[2.11 LLM career-path + relevance judgement]:::llm
+    class M2_11 roadmap
+    M2_11 --&gt; CONVERGE
+
+    %% Convergence — shared infrastructure
+    CONVERGE{{Qualification + Enrichment + Outreach}}:::shared
+    CONVERGE --&gt; C1[3.1 Operator variance triage Step 8]:::operator
+    C1 --&gt; C2[3.2 BigQuery SQL stack + rank]:::auto
+    C2 --&gt; C3[3.3 ZoomInfo search-then-enrich verify]:::auto
+    C3 --&gt; C4[3.4 Multi-channel filter email+phone]:::auto
+    C4 --&gt; C5[3.5 Final cohort approval]:::operator
+    C5 --&gt; C6[3.6 Outreach orchestration Mode 4]:::auto
+    C6 --&gt; END([Personalised outreach lands])
+
+    %% Methodology disciplines applied across the flow
+    subgraph methodology [Methodology disciplines applied across the flow]
+        DISC1[Title-variant normalisation]
+        DISC2[Word-boundary EXCLUDE]
+        DISC3[Compound-form discipline]
+        DISC4[Eyeball-at-gates]
+        DISC5[Who/How/Why qualification]
+        DISC6[Defensive reset SHEET-DUPLICATION-TOGGLE-RESET-001]
+    end
+</code></pre>
+<p>The orange nodes are the mandatory human-judgement gates. The architecture was designed this way deliberately: accumulated operator expertise in title curation, exclusion discipline, and cohort qualification enters the loop at precisely the points where automated judgement is least reliable. The system never makes bulk decisions on contact or company inclusion without operator approval at the gate.</p>
+<p><strong>Pipeline C at team-wide scale</strong></p>
+<p>Pipeline C in its current v1 form generates drafts for operator review. In the team-wide deployment picture, v2 introduces a four-stage architecture — Draft → Judge → Gate → Dispatch — where a separate evaluation model scores each draft against the sender's own correspondence corpus before the Gate decides whether to dispatch or route to a hold queue. At that point, the operator's role shifts from reviewing every draft to curating the quality standard the gate enforces.</p>
+<p>The v1 stage decomposition (current state, generating drafts for review):</p>
+<pre><code class="language-mermaid">flowchart TD
+  %% Style definitions
+  classDef stage fill:#E0F2E9,stroke:#2E8B57,stroke-width:2px,color:#000
+  classDef script fill:#FFF,stroke:#666,stroke-width:1px,color:#000
+  classDef table fill:#F0F8FF,stroke:#4682B4,stroke-width:2px,color:#000
+  classDef view fill:#FFF5EE,stroke:#FF8C00,stroke-width:2px,color:#000
+  classDef prompt fill:#FAF0E6,stroke:#8B4513,stroke-width:1px,color:#000
+
+  subgraph pipeline_c_c_candidates[&quot;Candidate selection&quot;]
+    c_candidates_pipeline_c_comms_py[&quot;pipeline_c_comms.py&quot;]:::script
+    c_candidates_view_v_re_engagement_candidates[(&quot;v_re_engagement_candidates&quot;)]:::view
+    c_candidates_view_v_contact_cooldown[(&quot;v_contact_cooldown&quot;)]:::view
+  end
+  class pipeline_c_c_candidates stage
+
+  subgraph pipeline_c_c_context[&quot;Enriched context fetch&quot;]
+    c_context_pipeline_c_comms_py[&quot;pipeline_c_comms.py&quot;]:::script
+    c_context_view_v_contact_summary[(&quot;v_contact_summary&quot;)]:::view
+    c_context_view_v_enriched_record[(&quot;v_enriched_record&quot;)]:::view
+  end
+  class pipeline_c_c_context stage
+
+  subgraph pipeline_c_c_prompt[&quot;Prompt assembly&quot;]
+    c_prompt_pipeline_c_comms_py[&quot;pipeline_c_comms.py&quot;]:::script
+    c_prompt_prompt_system_md([&quot;system.md&quot;]):::prompt
+    c_prompt_prompt_user_template_md([&quot;user_template.md&quot;]):::prompt
+    c_prompt_cfg_communication_styles_toml{&quot;communication_styles.toml&quot;}:::prompt
+    c_prompt_cfg_company_context_toml{&quot;company_context.toml&quot;}:::prompt
+  end
+  class pipeline_c_c_prompt stage
+
+  subgraph pipeline_c_c_llm[&quot;LLM draft call&quot;]
+    c_llm_pipeline_c_comms_py[&quot;pipeline_c_comms.py&quot;]:::script
+  end
+  class pipeline_c_c_llm stage
+
+  subgraph pipeline_c_c_write[&quot;derived_intelligence write&quot;]
+    c_write_pipeline_c_comms_py[&quot;pipeline_c_comms.py&quot;]:::script
+    c_write_tbl_derived_intelligence[(&quot;derived_intelligence&quot;)]:::table
+  end
+  class pipeline_c_c_write stage
+
+  pipeline_c_c_candidates --&gt; pipeline_c_c_context
+  pipeline_c_c_context --&gt; pipeline_c_c_prompt
+  pipeline_c_c_prompt --&gt; pipeline_c_c_llm
+  pipeline_c_c_llm --&gt; pipeline_c_c_write
+</code></pre>
+<p>The v1 architecture writes drafts to <code>derived_intelligence</code> for operator review. The v2 extension inserts the Judge evaluation and Gate between the LLM call and the write, routing sub-threshold drafts to a hold queue rather than the dispatch path. The v2 specification is complete; the build is gated on per-sender persona model calibration.</p>
+<p><strong>Sequence to get there</strong></p>
+<p>Three decisions unlock team-wide deployment in order:</p>
+<ol>
+<li>M365 admin consent for multi-mailbox email ingestion — currently blocking multi-operator email coverage, pending for the confidential client mailbox</li>
+<li>Per-sender Pipeline C persona model calibration — currently blocking autonomous dispatch per individual team member</li>
+<li>Daylite write-back — specified but not built; required to close the full CRM loop and enable Looker Studio reporting</li>
+</ol>
+<p>None of these is an architectural challenge. All three are either consent decisions or bounded build tasks. The organisation that resolves them actively reaches the compounded state faster. The organisation that defers them holds the single-operator validation-phase ceiling in place.</p>
+<hr />
+<h2 id="7-the-five-canonical-audiences-and-what-management-gets"><a class="toclink" href="#7-the-five-canonical-audiences-and-what-management-gets">7. The five canonical audiences and what management gets</a></h2>
+<p>The platform's documentation system generates five audience-calibrated synthesis documents from the same source corpus, in three formats each — HTML, PDF, and a navigable web surface. This document is one of five.</p>
+<p><strong>Internal Champion (colleagues)</strong> — workflow integration, learning curve, collaboration patterns, extensibility.
+<strong>Internal Management (this document)</strong> — ROI, risk, succession, scale economics, deployment roadmap.
+<strong>External Prospect</strong> — what the platform does for a different organisation's BD function, deployment requirements, data security, customisation.
+<strong>Future Employer / Buyer</strong> — what this demonstrates about strategic and engineering capability, replicability, trajectory.
+<strong>Plain Audience</strong> — what was built and why it matters, in plain language.</p>
+<p>Each audience receives a version calibrated for the questions they actually ask — not the same document with different titles. The management synthesis focuses on decisions and consequences: invest or hold, deploy or defer, when and how. That framing is different from the prospect synthesis (which focuses on what value the platform delivers to a new buyer) or the plain synthesis (which explains what it actually does without assuming technical or commercial context).</p>
+<p>Twenty rendered artefacts — five audiences, four document stages (synthesis, appendix, FAQs, integrated document) — are updated automatically whenever the source corpus changes, with zero additional authoring effort. That the platform generates five calibrated documents from one source corpus is itself a demonstration of the value claim: the same intelligence infrastructure that drives BD outreach also drives its own documentation and governance.</p>
+<hr />
+<h2 id="8-strategic-catalogue-cross-reference"><a class="toclink" href="#8-strategic-catalogue-cross-reference">8. Strategic catalogue cross-reference</a></h2>
+<p>The platform's build is structured across four Waves, documented in the Strategic Catalogue v2 (642 lines). The current position is Wave 1 — foundational infrastructure established and operational at single-operator validation phase. Wave 2 begins with team-wide deployment.</p>
+<p><strong>Module status (exact architectural counts):</strong>
+Operational: 19
+Specified: 1
+Conceptual: 15
+Dormant: 5
+Total: 40</p>
+<p>The 15 conceptual modules are designed-but-unbuilt capabilities representing known future scope, catalogued honestly rather than inflated into the operational count. The five dormant modules are built capabilities not currently active — for example, Mailgun dispatch infrastructure exists and is configured but is not yet wired into the autonomous outbound loop.</p>
+<p><strong>Key items in the outstanding product work register relevant to management decisions:</strong></p>
+<p><strong>Pipeline C v2 (Draft → Judge → Gate → Dispatch)</strong>: specified, not built. Design is complete. Build is gated on per-sender persona model calibration. This is the single highest-impact next build item for the deployment thesis — it is the step that converts the platform's intelligence capability into autonomous commercial action at scale.</p>
+<p><strong>Daylite write-back</strong>: specified under the <code>BIGQUERY-AS-CANONICAL-SYSTEM-DB-001</code> architectural decision. Currently, Daylite data flows into the platform; the return path — enriched data written back to Daylite to keep the CRM current — has not been built. This closes the CRM loop and is a prerequisite for team-wide reporting via Looker Studio.</p>
+<p><strong>Lead Forensics ingestion</strong>: discovery complete, credentials verified. The ingestion pack has not been started. This would add a sixth intelligence signal — company-level website visitor identification — to the relationship corpus, connecting inbound web activity to the same contact graph that drives outbound campaigns.</p>
+<p><strong>ZoomInfo API connector</strong>: discovery realigned. Estimated at 12–13 hours of build time. Unblocked but not scheduled.</p>
+<p><strong>Mode 3 (persistent industry scanning)</strong>: roadmap, gated on Modes 1 and 2 stabilising first. The design intent is an always-on agent monitoring industry signals — role changes, acquisitions, product launches — and continuously refreshing the industry-knowledge corpus that informs targeting and narrative generation. Building it before the upstream modes are stable would produce a corpus that no downstream mode yet finds useful.</p>
+<hr />
+<h2 id="9-limitations-honestly-stated"><a class="toclink" href="#9-limitations-honestly-stated">9. Limitations honestly stated</a></h2>
+<p>The platform is in single-operator validation phase. The following limitations are current and worth naming directly.</p>
+<p><strong>Pipeline C does not send autonomously.</strong> Communication drafts are generated and stored for operator review; sending is manual. The graduation bar is filed and explicit — it requires Pipeline B v2's four-dimensional contact-sequencing, per-sender persona models, and shadow calibration before dispatch activates. None of these is built. This is the correct state for validation phase; the risk of premature autonomous dispatch at this stage outweighs the efficiency gain.</p>
+<p><strong>Contact attributes table is empty.</strong> The table intended to hold the time-series chronicle of attribute changes — job title, company, seniority over time — has its DDL in place but the populate script has not run successfully. Temporal attribution queries are not yet answerable from this source, though the LinkedIn employment timeline provides a partial substitute.</p>
+<p><strong><code>canonical_contact_id</code> column mismatch.</strong> The <code>canonical_contact_id</code> column on the <code>all_channels</code> table is NULL on approximately 85% of rows. The 15% that are populated use a different identifier space from the <code>contact_identifiers</code> table. Cross-table joins on this key currently return zero rows. This is a documented, known gap — four viable architectural remediation options have been identified.</p>
+<p><strong>Pipeline C v1 is single-call.</strong> Draft quality assessment is an operator-review step. The v2 Judge → Gate → Dispatch architecture introducing automated quality evaluation before dispatch is specified but not built.</p>
+<p><strong>No Looker Studio dashboards.</strong> The reporting layer requires Daylite write-back and dashboard data unification before it becomes meaningful. Gated on prior steps, not permanently deferred.</p>
+<p><strong>No automated GCP billing alerts.</strong> Cost monitoring is application-level (daily governance loop). GCP-level billing threshold alerts are a gap that should be closed as a housekeeping action before team-wide deployment increases the cost surface.</p>
+<hr />
+<h2 id="10-futures"><a class="toclink" href="#10-futures">10. Futures</a></h2>
+<p><strong>Anticipated evolution</strong></p>
+<p>The most immediate evolution after single-operator validation phase is team-wide deployment: onboarding additional BD team members, expanding email ingestion scope, calibrating per-sender Pipeline C persona models, and closing the Daylite write-back loop. These steps require execution, not new architecture.</p>
+<p>Beyond deployment, Pipeline C v2 is the single change that most directly converts the platform's intelligence capability into autonomous commercial action. The Judge evaluates each draft against the sender's real correspondence corpus; the Gate programmatically enforces quality thresholds; Dispatch sends only what passes. The operator's role shifts from reviewing every draft to setting and maintaining the quality standard the gate enforces. Value becomes alive not at draft generation — not at intelligence extraction — but at the point the responsive loop closes and the system generates, evaluates, dispatches, receives a response, and sequences the next step.</p>
+<p><strong>Extended scope</strong></p>
+<p>The platform's core infrastructure — multi-channel ingestion, cross-source identity resolution, relationship narrative generation, campaign orchestration — is a pattern applicable to any organisation running BD or account management at volume. The cascade documentation system already generates an External Prospect audience synthesis as part of the same pipeline that produced this document. That synthesis is the documentation for a licensing or commissioning conversation, should {{company_name}} choose to pursue one.</p>
+<p><strong>Already aimed</strong></p>
+<p>Per the filed strategic catalogue and outstanding product work register:
+Pipeline C v2 (four-stage autonomous): design complete, build queued
+Persistent industry scanning (Mode 3): roadmap, gated on Modes 1 and 2 stabilising
+Lead Forensics ingestion: discovery complete, build unscheduled
+ZoomInfo API connector: discovery complete, estimated 12–13 hours, unscheduled</p>
+<p><strong>At full production</strong></p>
+<p>At full team-wide deployment with Pipeline C v2 operational, the loop closes: relationship intelligence accumulated from years of multi-channel BD activity drives communication drafts calibrated to each sender's voice and each contact's history, dispatched through a quality gate at a volume no individual or team could sustain manually. That is the compounded state. The validation-phase platform is the evidence the foundational infrastructure works. The deployment decisions taken now determine when {{company_name}} reaches it.</p>
+<hr />
+<h2 id="11-sister-documents"><a class="toclink" href="#11-sister-documents">11. Sister documents</a></h2>
+<p><code>docs/FOUNDATION_THESIS.md</code> — load-bearing platform intent; four architectural commitments governing the intelligence infrastructure
+<code>docs/strategy/BD_ENGINE_OPERATIONAL_MODES.md</code> — four BD-engine modes; five non-negotiable architectural commitments; priority order
+<code>docs/strategy/SYSTEM_ARCHITECTURE_AND_MODES.md</code> — platform mode taxonomy (Continuous Ingestion / Campaigns / Directives)
+<code>docs/strategy/STRATEGIC_ARCHITECTURE.md</code> — relationship intelligence pipeline; raw vs derived intelligence separation
+<code>docs/STATE_OF_PLAY.md</code> — current operational snapshot across all active workstreams
+<code>docs/reference/PIPELINE_C_GRADUATION_BAR.md</code> — explicit gate criteria for Pipeline C autonomous dispatch
+<code>docs/governance/SYSTEM_CAPABILITY_AUDIT.md</code> — 88 source-of-truth capability entries
+<code>docs/governance/elements/INDEX.md</code> — element register (389 definitions as of 2026-05-30)
+<code>docs/governance/maps/COST_MAP_CURRENT.md</code> — 30-day cost concentration by service
+<code>docs/governance/maps/PIPELINE_ARCHITECTURE_MAP_CURRENT.md</code> — per-pipeline stage decomposition
+<code>docs/governance/maps/DATA_FLOW_MAP_CURRENT.md</code> — data movement across the platform
+<code>docs/governance/maps/CAMPAIGN_ENGINE_WORKFLOW_MAP.md</code> — operator-authored campaign workflow map</p>
+<hr />
+<h2 id="12-provenance"><a class="toclink" href="#12-provenance">12. Provenance</a></h2>
+<p><strong>Date last verified:</strong> 2026-07-02
+<strong>Source corpus:</strong> 88 v1.2 source-of-truth capability documents; 4 platform vision documents (FOUNDATION_THESIS, OPERATIONAL_CONTEXT, BD_ENGINE_OPERATIONAL_MODES, STRATEGIC_ARCHITECTURE); 4 canonical illustration maps (pipeline-architecture, data-flow, cost, campaign-engine-workflow)
+<strong>Audience track:</strong> Internal Management (Audience B per Style Guide v1.2 §1)
+<strong>Synthesis pipeline:</strong> Cascade Documentation System — binder + 5-audience synthesis + HTML/PDF/site renderers (MODULE_REGISTRY #43)
+<strong>Operational scope at time of synthesis:</strong> Single-operator validation phase; designed to scale to team-wide deployment
+<strong>Numbers rounded per:</strong> Style Guide v1.2 §2 (nearest 1,000 for values 1K–100K; exact for architectural counts and currency)
+<strong>Unbuilt capabilities framed per:</strong> Style Guide v1.2 §5 (visionary, practical, definable; no hallucinated features)</p>
+</main>
+<nav class="page-nav"><a class="nav-link prev" href="index.html"><span class="label">← Back</span><span class="target">Audience overview</span></a><a class="nav-link next" href="appendix.html"><span class="label">Next →</span><span class="target">Appendix</span></a></nav>
+<footer class="doc-footer"><p><strong>WMP Creative</strong> Communication Intelligence Platform — cascade output binder.</p><p>Site generated 2026-07-02 09:15 UTC by <code>scripts/synthesis/render_cascade_site.py</code>. Cost: £0 (Claude Max subscription).</p><p>Source markdown: <code>docs/syntheses/2026-07-01/internal-management-synthesis.md</code></p><p class="footer-strap">Operator: Dale Harper — Head of Business Development.</p></footer><script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true, theme:"default", flowchart:{curve:"basis"}});
+document.querySelectorAll('pre code.language-mermaid, pre code.mermaid').forEach(function(el){var div=document.createElement('div');div.className='mermaid';div.textContent=el.textContent;el.parentNode.parentNode.replaceChild(div,el.parentNode);});if(window.mermaid){mermaid.run();}</script></div>
+</body>
+</html>

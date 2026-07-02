@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WMP Creative — Tier 4 — Public-facing explainer (DRAFT)</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root {
+  --ink: #1a1a1a;
+  --ink-strong: #0f1419;
+  --ink-muted: #6e6e73;
+  --ink-soft: #8e8e93;
+  --rule: #e5e5ea;
+  --rule-strong: #d4d4d8;
+  --surface: #ffffff;
+  --surface-alt: #fafafa;
+  --surface-warm: #fdfaf3;
+  --code-bg: #f5f5f7;
+  --accent: #b8893c;
+  --accent-ink: #7c5c20;
+  --link: #1a3a5c;
+  --link-hover: #2563eb;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: var(--font-body);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 16px; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: var(--link); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s; }
+a:hover { color: var(--link-hover); border-bottom-color: var(--link-hover); }
+
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+  background: var(--surface);
+  min-height: 100vh;
+  border-left: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+}
+
+.brandbar {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 18px;
+  margin-bottom: 32px;
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 16px;
+}
+.brandbar .brand { font-weight: 600; letter-spacing: 0.02em; color: var(--ink-strong); }
+.brandbar .audience-label {
+  font-size: 0.78em; color: var(--ink-muted);
+  text-transform: uppercase; letter-spacing: 0.12em;
+}
+
+.doc-meta {
+  font-size: 0.85em; color: var(--ink-muted); margin: 10px 0 28px;
+  padding: 12px 16px; background: var(--surface-alt);
+  border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0;
+}
+.doc-meta strong { color: var(--ink); }
+
+/* ── Typography ── */
+h1 { font-size: 2.0rem; line-height: 1.2; color: var(--ink-strong); margin: 0 0 14px; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.45rem; line-height: 1.3; color: var(--ink-strong); margin: 40px 0 12px; padding-top: 8px; border-top: 1px solid var(--rule); font-weight: 600; }
+h3 { font-size: 1.15rem; line-height: 1.35; color: var(--ink-strong); margin: 28px 0 8px; font-weight: 600; }
+h4 { font-size: 1.0rem; line-height: 1.4; color: var(--ink); margin: 20px 0 6px; font-weight: 600; }
+h5, h6 { font-size: 0.95rem; color: var(--ink); margin: 16px 0 4px; font-weight: 600; }
+
+p { margin: 0 0 14px; }
+strong { font-weight: 600; color: var(--ink-strong); }
+em { font-style: italic; }
+
+ul, ol { margin: 0 0 16px; padding-left: 26px; }
+li { margin-bottom: 6px; }
+li > ul, li > ol { margin-top: 6px; }
+
+blockquote {
+  margin: 16px 0;
+  padding: 12px 18px;
+  border-left: 3px solid var(--rule-strong);
+  background: var(--surface-alt);
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
+
+code {
+  font-family: var(--font-mono); font-size: 0.88em;
+  background: var(--code-bg); padding: 1px 6px; border-radius: 3px;
+  color: var(--ink-strong);
+}
+pre {
+  background: var(--code-bg);
+  padding: 14px 18px; border-radius: 6px;
+  overflow-x: auto; font-size: 0.85em; line-height: 1.55;
+  border: 1px solid var(--rule);
+}
+pre code { background: transparent; padding: 0; }
+
+table {
+  border-collapse: collapse; width: 100%;
+  margin: 14px 0 20px; font-size: 0.92em;
+}
+th, td {
+  border: 1px solid var(--rule);
+  padding: 8px 12px; text-align: left; vertical-align: top;
+}
+th { background: var(--surface-alt); font-weight: 600; }
+
+/* ── Table of contents ── */
+.toc {
+  background: var(--surface-warm);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 16px 22px;
+  margin: 0 0 32px;
+  font-size: 0.92em;
+}
+.toc-title {
+  font-weight: 600; color: var(--ink-strong);
+  letter-spacing: 0.04em; text-transform: uppercase;
+  font-size: 0.78em; margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc li { margin: 3px 0; }
+.toc a { color: var(--ink); }
+.toc a:hover { color: var(--link-hover); }
+
+/* ── Footer ── */
+.doc-footer {
+  margin-top: 64px; padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.8em; color: var(--ink-muted);
+  line-height: 1.55;
+}
+.doc-footer p { margin: 4px 0; }
+.doc-footer .footer-strap { font-style: italic; color: var(--ink-soft); }
+
+/* ── Mobile ── */
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .container { padding: 24px 18px 60px; border-left: none; border-right: none; }
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.25rem; }
+  h3 { font-size: 1.05rem; }
+  table { font-size: 0.85em; }
+  th, td { padding: 6px 8px; }
+  .brandbar { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+
+/* ── Print ── */
+@media print {
+  html, body { background: white; font-size: 11pt; }
+  body { color: #000; }
+  .container { max-width: none; padding: 0; border: none; }
+  .brandbar { border-bottom: 1px solid #999; }
+  h1 { font-size: 22pt; page-break-after: avoid; }
+  h2 { font-size: 15pt; page-break-after: avoid; page-break-before: auto; }
+  h3, h4 { page-break-after: avoid; }
+  p, li, blockquote { orphans: 3; widows: 3; }
+  pre, table, blockquote { page-break-inside: avoid; }
+  a { color: #000; border-bottom: none; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #555; }
+  .doc-meta { background: white; border-left: 2px solid #999; }
+  .toc { background: white; }
+  .doc-footer { font-size: 9pt; }
+  .no-print { display: none !important; }
+}</style>
+</head>
+<body>
+<div class="container">
+<header class="site-header"><div class="row"><div class="brand-stack"><span class="brand-name">WMP Creative</span><span class="brand-sub">Condensation ladder — Tier 4 — Public-facing explainer</span></div><nav class="audience-switcher"><a href="../index.html">Overview</a><a href="index.html">Tier ladder</a></nav></div></header>
+<div style="background:#8a1c1c;color:#fff;padding:10px 16px;border-radius:6px;font-weight:600;margin:0 0 20px;text-align:center;letter-spacing:.02em;">DRAFT — condensation-ladder tier, pre content-review. Not canonical.</div>
+<main class="content">
+<h2 id="1-the-problem-the-platform-addresses"><a class="toclink" href="#1-the-problem-the-platform-addresses">1. The problem the platform addresses</a></h2>
+<p>Most CRM systems treat each contact as a current snapshot. Their email address today is the email address. Their company today is the company. When that contact moves jobs, the CRM updates the field, and the history becomes orphaned: emails sent two years ago are still attributed to the contact's current employer, even though they were sent when the contact worked somewhere else entirely. The same flattening happens to communications themselves. A reply from three years ago and a reply from last month appear in the same thread view with no sense that the relationship has been through two company transitions and a four-year gap in between.</p>
+<p>For an agency that maintains relationships across the full arc of its contacts' careers, that flattening is corrosive. It makes the next outreach awkward (the system suggests responding to what someone said three years ago as if it just happened). It makes patterns invisible (you cannot see that this contact has reached out to you at every job they have held). It makes the relationship history unreliable as a basis for the next move.</p>
+<p>The WMP Communication Intelligence Platform exists because the agency holds long relationships that span employer transitions. The platform's job is to preserve the temporal truth of those relationships at the level of every individual communication, so that any retrieval shows what was actually true at the moment each message landed, not what is true now.</p>
+<p>That is the gap conventional CRM and communication tools leave. The platform fills it by holding each communication against who the contact was at the time, and by maintaining the chronicle of identity changes that makes time-aware retrieval possible.</p>
+<h2 id="2-approach-architectural-philosophy"><a class="toclink" href="#2-approach-architectural-philosophy">2. Approach (architectural philosophy)</a></h2>
+<p>The defining architectural insight is snapshot-aware sequencing. Every communication landed in the platform carries a timestamp. The chronicle tables (the per-contact employment timeline plus the per-contact attribute timeline) carry the contact's company, role, and other slow-changing attributes as time-bounded records, not as overwrite-on-update fields. When a query asks "what company was this contact at when they sent this message in 2023?", the platform joins the message timestamp to the chronicle and answers correctly. The current state is not the truth; the chronicle is the truth.</p>
+<p>Source corpus accuracy is a precondition for output quality. The platform documents itself: every script, every data table, every governance rule is registered as a canonical element with provenance. That register is the substrate generated outputs draw from. If the register is wrong about a load-bearing fact, every downstream document will be wrong in the same way. The platform invests heavily in keeping that substrate accurate before generating from it.</p>
+<p>Self-documenting and self-observing are platform discipline rather than features. The element register that records every component is auto-generated and gated. The observability layer that watches operational health surfaces findings at known cadence. The voice primer that anchors every outward-facing generation is operator-curated and version-controlled. None of these run as bolt-ons; they are how the platform expects to operate.</p>
+<p>The posture is patient and specific rather than aspirational. The voice favours considered language: thoughtful, intuitive, carefully, meticulously. Where the work has not yet landed, the platform names the gap; it does not paper over it.</p>
+<h2 id="3-what-it-does-today"><a class="toclink" href="#3-what-it-does-today">3. What it does today</a></h2>
+<p>Today, the platform ingests communications across five channels: email inbound, email outbound, LinkedIn, Daylite-imported phone notes (currently Daylite-curated; automated phone ingestion is not yet in scope), and website visits. Each record is classified and enriched, and the resulting intelligence lives in BigQuery as the canonical source of truth, with the unified communications table holding roughly 36,000 records.</p>
+<p>Identity resolution runs as a six-priority waterfall, mapping each communication to a canonical contact identity even when the contact has moved companies, switched email addresses, or appears across channels under slightly different attribution. The canonical identity registry holds roughly 198,000 mapped identifiers. The chronicle tables preserve the per-contact employment and attribute timeline, so that any retrieval can answer "who was this contact when this message landed?" rather than only "who is this contact now?".</p>
+<p>The analytical view layer wraps the canonical store and produces operator-readable contact intelligence: cross-channel timelines, response-pair detection, engagement scores, re-engagement candidate lists, opportunity signals. These views read directly from the canonical store without re-computation.</p>
+<p>Pipeline A (LLM classification) runs operationally across the full contact base. Pipeline B (narrative generation: recent synopsis and relationship origin) and Pipeline C (re-engagement communication drafts) are scaffolded with a small operational set; neither is operational-at-scale generation infrastructure for the full contact base, and the operational rollout cost projection has not yet been completed.</p>
+<p>Daily delivered outputs include the executive summary and the reflective diary, both via Mailgun. Audience-specific syntheses (executive, stakeholder, practitioner) ship from a separate pipeline being rewired in a coming workstream.</p>
+<h2 id="4-how-it-works-lightweight"><a class="toclink" href="#4-how-it-works-lightweight">4. How it works (lightweight)</a></h2>
+<p>BigQuery sits at the canonical centre. Six datasets each hold a defined kind of platform truth: the unified communications layer, the LinkedIn data layer, the canonical identity registry, the Daylite mirror, the GA4 web analytics export (which lives in the EU multi-region per the GA4 export configuration), and the Dropbox source-tracking layer.</p>
+<p>Daylite mirrors the operator-side CRM, currently in flight as a sync layer. LLM-driven processing handles classification, enrichment, narrative drafting, and re-engagement comms drafting; the LLM facade is provider-agnostic so that work can run on Claude, OpenAI, Gemini, or OpenRouter as cost and capability dictate.</p>
+<p>Strategic data flow moves through five stages: source ingestion, normalisation into the canonical layer, contact resolution and chronicle-table snapshot writes, the analytical view layer, and downstream derived intelligence and draft outputs.</p>
+<p>Two distinctive architectural patterns deserve naming: the snapshot-aware temporal join that recovers historical company assignments from the chronicle tables, and the six-priority resolution waterfall that holds identity coherence across channels and time.</p>
+<h2 id="5-where-its-heading"><a class="toclink" href="#5-where-its-heading">5. Where it's heading</a></h2>
+<p>The next moves are concrete rather than aspirational.</p>
+<p>Source corpus content review at scale is the next-thing-to-think-about backlog. The architectural foundation closed earlier this week with style and structural quality approved per a deferred-content-review pattern; detailed content review is now the gating step before anything generated from the register can promote to canonical.</p>
+<p>Cascade documents are being redesigned bottom-up per a recent architectural decision (this Tier 4 explainer is one of those documents, generated under the new architecture). Audience synthesis pipeline rewiring is queued for a coming workstream that will read the canonical register plus the voice primer rather than the older binder corpus.</p>
+<p>Pipeline B and Pipeline C operational rollout remains pending; the cost projection for that rollout has not yet been completed. Pipeline D, the autonomous outbound dispatch layer with judge-and-gate discipline, is conceptual rather than built.</p>
+</main>
+<footer class="doc-footer"><p><strong>WMP Creative</strong> — condensation ladder, Tier 4 — Public-facing explainer. DRAFT (pre content-review).</p></footer>
+</div>
+</body>
+</html>
