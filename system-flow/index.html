@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WMP Creative — System Flow (Campaign Engine Workflow Map)</title>
+<meta name="generator" content="scripts/synthesis/render_cascade_site.py">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="container">
+<header class="site-header"><div class="row"><div class="brand-stack"><span class="brand-name">WMP Creative</span><span class="brand-sub">Communication Intelligence Platform — Cascade output binder</span></div><nav class="audience-switcher"><a href="../index.html">Overview</a><a href="../system-flow/index.html" class="active">System Flow</a><a href="../internal-management/index.html">Internal Management</a><a href="../future-employer-buyer/index.html">Future Employer / Buyer</a><a href="../plain-audience/index.html">Plain Audience</a></nav></div></header><h1>Campaign Engine Workflow Map</h1>
+<div class="doc-meta"><strong>System Flow</strong> — operator-authored campaign-engine workflow map · status: <strong>canonical-reference</strong> (operator-authored, not auto-regenerated)<br><strong>Generated:</strong> 2026-07-06 15:31 UTC · <strong>Cost:</strong> £0 (mechanical render, no LLM)<br><strong>Source markdown:</strong> <code>docs/governance/maps/CAMPAIGN_ENGINE_WORKFLOW_MAP.md</code></div>
+<div class="facts">This page embeds the campaign-engine workflow map <strong>verbatim</strong> — the flowchart, colour legend, methodology overlay, and the built-vs-roadmap summary table are the map’s own content. Its status honesty and <strong>anti-hallucination caveats</strong> (“Three things that could be wrong with this map”) are preserved, not edited.</div>
+<nav class="toc"><div class="toc-title">Contents</div><div class="toc">
+<ul>
+<li><a href="#how-to-read-this-map">How to read this map</a></li>
+<li><a href="#workflow-illustration">Workflow illustration</a></li>
+<li><a href="#mode-1-trade-show-targeting">Mode 1 — Trade Show Targeting</a><ul>
+<li><a href="#11-identify-show-url-operatorbuilt">1.1 Identify show + URL [OPERATOR][BUILT]</a></li>
+<li><a href="#12-scrape-exhibitor-list-autobuilt-for-aspeventsshowoff-partial-for-other-platforms">1.2 Scrape exhibitor list [AUTO][BUILT for ASP.events/SHOWOFF; PARTIAL for other platforms]</a></li>
+<li><a href="#13-domain-enrichment-via-json-ld-autobuilt">1.3 Domain enrichment via JSON-LD [AUTO][BUILT]</a></li>
+<li><a href="#14-past-contact-fuzzy-match-autobuilt">1.4 Past-contact fuzzy match [AUTO][BUILT]</a></li>
+<li><a href="#15-llm-website-judgement-per-company-llmroadmap">1.5 LLM website-judgement per company [LLM][ROADMAP]</a></li>
+<li><a href="#16-ranked-hit-list-for-show-colleague-operatorroadmap">1.6 Ranked hit list for show colleague [OPERATOR][ROADMAP]</a></li>
+<li><a href="#17-converge-or-terminate">1.7 → CONVERGE (or terminate)</a></li>
+</ul>
+</li>
+<li><a href="#mode-2-industry-persona-targeting-current-priority">Mode 2 — Industry Persona Targeting [CURRENT PRIORITY]</a><ul>
+<li><a href="#21-campaign-brief-operatorbuilt-structured-dict-roadmap-natural-language-conversion">2.1 Campaign brief [OPERATOR][BUILT — structured dict; ROADMAP — natural-language conversion]</a></li>
+<li><a href="#22-llm-title-research-llmautobuilt">2.2 LLM title research [LLM][AUTO][BUILT]</a></li>
+<li><a href="#23-include-borderline-exclude-proposal-review-operatorbuilt">2.3 INCLUDE / Borderline / EXCLUDE proposal review [OPERATOR][BUILT]</a></li>
+<li><a href="#24-refinement-loop-operatorllmbuilt-pack-a-round-1-2-25-pattern">2.4 Refinement loop [OPERATOR][LLM][BUILT — Pack A Round 1 → 2 → 2.5 pattern]</a></li>
+<li><a href="#25-duplicate-sales-nav-sheet-autobuilt">2.5 Duplicate Sales Nav Sheet [AUTO][BUILT]</a></li>
+<li><a href="#26-populate_sheet_from_brief-autobuilt-2026-05-13">2.6 populate_sheet_from_brief [AUTO][BUILT 2026-05-13]</a></li>
+<li><a href="#27-operator-pastes-fresh-seed-url-operatorpartial">2.7 Operator pastes fresh seed URL [OPERATOR][PARTIAL]</a></li>
+<li><a href="#28-sheet-composes-sales-nav-url-autobuilt">2.8 Sheet composes Sales Nav URL [AUTO][BUILT]</a></li>
+<li><a href="#29-phantombuster-search-export-autobuilt-validated-2026-05-13">2.9 PhantomBuster Search Export [AUTO][BUILT — validated 2026-05-13]</a></li>
+<li><a href="#210-phantombuster-bulk-profile-scraper-autobuilt">2.10 PhantomBuster Bulk Profile Scraper [AUTO][BUILT]</a></li>
+<li><a href="#211-harvest_bulk_profile_results-in-bigquery-autobuilt-table-landed">2.11 harvest_bulk_profile_results in BigQuery [AUTO][BUILT — table landed]</a></li>
+<li><a href="#212-llm-career-path-industrial-design-relevance-judgement-llmroadmap">2.12 LLM career-path + industrial-design-relevance judgement [LLM][ROADMAP]</a></li>
+<li><a href="#213-converge">2.13 → CONVERGE</a></li>
+</ul>
+</li>
+<li><a href="#convergence-qualification-enrichment-outreach">Convergence: Qualification → Enrichment → Outreach</a><ul>
+<li><a href="#31-operator-variance-triage-operatorpartial-currently-manual">3.1 Operator variance triage [OPERATOR][PARTIAL — currently manual]</a></li>
+<li><a href="#32-bigquery-sql-stacking-ranking-operator-auto-hybridbuilt-operator-owned-queries">3.2 BigQuery SQL stacking + ranking [OPERATOR / AUTO hybrid][BUILT — operator-owned queries]</a></li>
+<li><a href="#33-zoominfo-search-then-enrich-verification-autobuilt">3.3 ZoomInfo search-then-enrich verification [AUTO][BUILT]</a></li>
+<li><a href="#34-multi-channel-filter-autobuilt">3.4 Multi-channel filter [AUTO][BUILT]</a></li>
+<li><a href="#35-final-cohort-approval-operatorbuilt">3.5 Final cohort approval [OPERATOR][BUILT]</a></li>
+<li><a href="#36-outreach-orchestration-auto-operatorpartial-mode-4">3.6 Outreach orchestration [AUTO + OPERATOR][PARTIAL — Mode 4]</a></li>
+</ul>
+</li>
+<li><a href="#methodology-overlay-annotations">Methodology overlay annotations</a><ul>
+<li><a href="#title-variant-normalisation">Title-variant normalisation</a></li>
+<li><a href="#word-boundary-exclude">Word-boundary EXCLUDE</a></li>
+<li><a href="#compound-form-discipline">Compound-form discipline</a></li>
+<li><a href="#eyeball-at-gates">Eyeball-at-gates</a></li>
+<li><a href="#who-how-why-qualification">Who / How / Why qualification</a></li>
+<li><a href="#defensive-reset-sheet-duplication-toggle-reset-001">Defensive reset (SHEET-DUPLICATION-TOGGLE-RESET-001)</a></li>
+</ul>
+</li>
+<li><a href="#whats-roadmap-vs-built-summary-table">What's roadmap vs built — summary table</a></li>
+<li><a href="#cross-references">Cross-references</a><ul>
+<li><a href="#per-step-script-paths">Per-step script paths</a></li>
+<li><a href="#sheets-canonical-ids">Sheets (canonical IDs)</a></li>
+<li><a href="#bigquery-tables-datasets">BigQuery tables / datasets</a></li>
+<li><a href="#knowledge-entries">Knowledge entries</a></li>
+<li><a href="#canonical-architecture-references">Canonical architecture references</a></li>
+<li><a href="#decision-queue-items-referenced">Decision-queue items referenced</a></li>
+</ul>
+</li>
+<li><a href="#three-things-that-could-be-wrong-with-this-map">Three things that could be wrong with this map</a></li>
+<li><a href="#update-policy">Update policy</a></li>
+</ul>
+</div>
+</nav>
+<main class="content">
+<h1 id="campaign-engine-workflow-map"><a class="toclink" href="#campaign-engine-workflow-map">Campaign Engine Workflow Map</a></h1>
+<p><strong>What this is:</strong> End-to-end workflow map covering the two campaign-engine entry modes — Mode 1 (Trade Show Targeting) and Mode 2 (Industry Persona Targeting) — from operator intent through harvest, enrichment, qualification, and outreach. Captured as user-journey workflow (the steps an operator takes and the system takes on their behalf), distinct from system-architecture maps.
+<strong>Where it sits:</strong> Alongside the seven auto-regenerated maps in <code>docs/governance/maps/</code>. This map is <strong>operator-authored</strong> rather than auto-generated — it captures workflow, not call graphs or data flow. The seven auto-generated maps (<code>PROGRAMMATIC_FLOW</code>, <code>DATA_FLOW</code>, <code>DATA_STORAGE</code>, <code>PIPELINE_ARCHITECTURE</code>, <code>COST</code>, <code>INTEGRATION_HEALTH</code>, <code>GOVERNANCE_DOCUMENTATION_FLOW</code>) answer "how is the system wired"; this map answers "what does running a campaign look like end-to-end."
+<strong>Problem it solves:</strong> Multiple knowledge entries, scripts, and session reports document slices of the campaign workflow. Without a single map, operators planning a campaign and CLI sessions implementing campaign work re-derive the flow from those slices each time — and miss the points where Mode 1 and Mode 2 converge into shared infrastructure.
+<strong>Value claim:</strong> One file, full user-journey context — every campaign-related session starts with the same end-to-end picture, the same explicit gate map, and the same view of what's built vs roadmap.</p>
+<hr />
+<h2 id="how-to-read-this-map"><a class="toclink" href="#how-to-read-this-map">How to read this map</a></h2>
+<p>Convention applied throughout:</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[OPERATOR]</code></td>
+<td>Eyeball-at-gates step requiring human decision; bounded autonomy ends here</td>
+</tr>
+<tr>
+<td><code>[AUTO]</code></td>
+<td>Autonomous step (script-driven; no operator intervention in the moment)</td>
+</tr>
+<tr>
+<td><code>[LLM]</code></td>
+<td>Step involving LLM judgement (proposal-mode by default; operator override always valid)</td>
+</tr>
+<tr>
+<td><code>[BUILT]</code></td>
+<td>Currently implemented and live-run-verified</td>
+</tr>
+<tr>
+<td><code>[PARTIAL]</code></td>
+<td>Scaffolded but incomplete; some sub-steps live, some manual</td>
+</tr>
+<tr>
+<td><code>[ROADMAP]</code></td>
+<td>Designed but not yet built</td>
+</tr>
+</tbody>
+</table>
+<p>Arrows in prose: <code>→</code> linear sequence; <code>⇄</code> review/refinement loop; <code>⇒</code> branching decision.</p>
+<p>A step may carry multiple tags — e.g. <code>[OPERATOR][LLM][PARTIAL]</code> means an LLM proposal followed by an operator review gate, with some implementation pieces still manual.</p>
+<hr />
+<h2 id="workflow-illustration"><a class="toclink" href="#workflow-illustration">Workflow illustration</a></h2>
+<pre><code class="language-mermaid">flowchart TD
+    %% Style definitions
+    classDef operator fill:#FFE5B4,stroke:#FF8C00,stroke-width:2px,color:#000
+    classDef auto fill:#E0F2E9,stroke:#2E8B57,stroke-width:2px,color:#000
+    classDef llm fill:#E6E6FA,stroke:#6A5ACD,stroke-width:2px,color:#000
+    classDef roadmap fill:#FFF0F5,stroke:#C71585,stroke-width:2px,stroke-dasharray: 5 5,color:#000
+    classDef shared fill:#F0F8FF,stroke:#4682B4,stroke-width:2px,color:#000
+
+    START([Operator wants to run a campaign]):::operator
+    START --&gt; MODE_CHOICE{Which entry pattern?}
+
+    %% Mode 1 — Trade Show Targeting
+    MODE_CHOICE --&gt;|Trade show| M1_1[1.1 Identify show + URL]:::operator
+    M1_1 --&gt; M1_2[1.2 Scrape exhibitor list]:::auto
+    M1_2 --&gt; M1_3[1.3 Domain enrichment via JSON-LD]:::auto
+    M1_3 --&gt; M1_4[1.4 Past-contact fuzzy match]:::auto
+    M1_4 --&gt; M1_5[1.5 LLM website-judgement per company]:::llm
+    class M1_5 roadmap
+    M1_5 --&gt; M1_6[1.6 Ranked hit list for show colleague]:::operator
+    class M1_6 roadmap
+    M1_6 --&gt; CONVERGE
+
+    %% Mode 2 — Industry Persona Targeting
+    MODE_CHOICE --&gt;|Industry persona| M2_1[2.1 Campaign brief]:::operator
+    M2_1 --&gt; M2_2[2.2 LLM title research]:::llm
+    M2_2 --&gt; M2_3[2.3 INCLUDE/Borderline/EXCLUDE proposal review]:::operator
+    M2_3 --&gt;|approve| M2_4[2.4 Duplicate Sales Nav Sheet]:::auto
+    M2_3 --&gt;|refine| M2_2
+    M2_4 --&gt; M2_5[2.5 populate_sheet_from_brief]:::auto
+    M2_5 --&gt; M2_6[2.6 Operator pastes fresh seed URL]:::operator
+    M2_6 --&gt; M2_7[2.7 Sheet composes Sales Nav URL]:::auto
+    M2_7 --&gt; M2_8[2.8 PB Search Export harvest]:::auto
+    M2_8 --&gt; M2_9[2.9 PB Bulk Profile enrichment]:::auto
+    M2_9 --&gt; M2_10[2.10 harvest_bulk_profile_results lands in BQ]:::auto
+    M2_10 --&gt; M2_11[2.11 LLM career-path + relevance judgement]:::llm
+    class M2_11 roadmap
+    M2_11 --&gt; CONVERGE
+
+    %% Convergence — shared infrastructure
+    CONVERGE{{Qualification + Enrichment + Outreach}}:::shared
+    CONVERGE --&gt; C1[3.1 Operator variance triage Step 8]:::operator
+    C1 --&gt; C2[3.2 BigQuery SQL stack + rank]:::auto
+    C2 --&gt; C3[3.3 ZoomInfo search-then-enrich verify]:::auto
+    C3 --&gt; C4[3.4 Multi-channel filter email+phone]:::auto
+    C4 --&gt; C5[3.5 Final cohort approval]:::operator
+    C5 --&gt; C6[3.6 Outreach orchestration Mode 4]:::auto
+    C6 --&gt; END([Personalised outreach lands])
+
+    %% Methodology disciplines applied across the flow
+    subgraph methodology [Methodology disciplines applied across the flow]
+        DISC1[Title-variant normalisation]
+        DISC2[Word-boundary EXCLUDE]
+        DISC3[Compound-form discipline]
+        DISC4[Eyeball-at-gates]
+        DISC5[Who/How/Why qualification]
+        DISC6[Defensive reset SHEET-DUPLICATION-TOGGLE-RESET-001]
+    end
+</code></pre>
+<p>Mermaid renders natively on GitHub. The five class colours correspond to the legend in <strong>How to read this map</strong>; roadmap nodes additionally carry a dashed border.</p>
+<hr />
+<h2 id="mode-1-trade-show-targeting"><a class="toclink" href="#mode-1-trade-show-targeting">Mode 1 — Trade Show Targeting</a></h2>
+<p><strong>Entry condition:</strong> Operator names a trade show with a public exhibitor list URL.</p>
+<h3 id="11-identify-show-url-operatorbuilt"><a class="toclink" href="#11-identify-show-url-operatorbuilt">1.1 Identify show + URL <code>[OPERATOR][BUILT]</code></a></h3>
+<p>Operator selects a show (e.g. MPTS 2026 at <code>https://www.mpts.london/exhibitor-list</code>) and provides the exhibitor-list URL. <strong>Eyeball-at-gates:</strong> the choice of show is itself the qualifying signal — exhibiting is self-selection into a relevant cohort.</p>
+<h3 id="12-scrape-exhibitor-list-autobuilt-for-aspeventsshowoff-partial-for-other-platforms"><a class="toclink" href="#12-scrape-exhibitor-list-autobuilt-for-aspeventsshowoff-partial-for-other-platforms">1.2 Scrape exhibitor list <code>[AUTO][BUILT for ASP.events/SHOWOFF; PARTIAL for other platforms]</code></a></h3>
+<p>Per-show scrape pattern. For the ASP.events SHOWOFF-platform family (MPTS, historically BVE, IBC-adjacent shows) the markup pattern is stable: <code>&lt;article class="m-exhibitors-list__list__items__item"&gt;</code> cards with inline <code>&lt;script type="application/ld+json"&gt;</code> schema.org Organization blocks. Pagination plain <code>?page=N&amp;azLetterField=</code>; <code>requests + BeautifulSoup</code> sufficient; no Selenium / Playwright needed.</p>
+<p><strong>Implementation:</strong> <code>temp/mpts_scraper.py</code> (retained for next year's re-run; selector reference HTML at <code>temp/mpts_page1.html</code>).</p>
+<p><strong>Anti-hallucination flag:</strong> the script lives in <code>temp/</code> not a productionised location. Per-show extraction is currently bespoke; cross-event codification is roadmap (waiting on the second trade-show instance to surface a generalisable pattern).</p>
+<h3 id="13-domain-enrichment-via-json-ld-autobuilt"><a class="toclink" href="#13-domain-enrichment-via-json-ld-autobuilt">1.3 Domain enrichment via JSON-LD <code>[AUTO][BUILT]</code></a></h3>
+<p>Each exhibitor card's inline JSON-LD contains the canonical company URL plus <code>sameAs</code> (LinkedIn / X / Instagram), description, and postal address. No Google Search API needed for the SHOWOFF template family. MPTS 2026 coverage: 296/359 (82%) with domain; 254/359 (71%) with LinkedIn URL — zero cost vs budgeted ~£0.36 for Google Search fallback.</p>
+<p><strong>Watch for:</strong> self-referential JSON-LD where the Organization URL points back to the show site itself (<code>www.mpts.london</code>) — filter out as no-domain.</p>
+<p><strong>Roadmap:</strong> Google Search API fallback path for shows on non-SHOWOFF platforms (no JSON-LD enrichment available).</p>
+<h3 id="14-past-contact-fuzzy-match-autobuilt"><a class="toclink" href="#14-past-contact-fuzzy-match-autobuilt">1.4 Past-contact fuzzy match <code>[AUTO][BUILT]</code></a></h3>
+<p>Match scraped exhibitor names against operator's past-contact roster Sheet (sacred-tab pattern — only read, never write). <code>rapidfuzz.fuzz.token_set_ratio</code> ≥ 95 strong threshold (NOT the more common 85 — empirically the 85-94 band produces false positives for company names with generic legal/category suffixes like <code>Technology</code>, <code>Communications</code>, <code>Electronics</code>).</p>
+<p><strong>MPTS 2026 result:</strong> 71 very-strong past-contact matches.</p>
+<p><strong>Knowledge entry:</strong> <code>docs/conversations/knowledge/2026-05-13-mpts-exhibitor-scrape-match.md</code>.</p>
+<h3 id="15-llm-website-judgement-per-company-llmroadmap"><a class="toclink" href="#15-llm-website-judgement-per-company-llmroadmap">1.5 LLM website-judgement per company <code>[LLM][ROADMAP]</code></a></h3>
+<p>For non-matched exhibitors, LLM-evaluate the company's actual website against an industrial-design-relevance rubric (or campaign-specific rubric). Proposal-mode output with reasoning per axis; operator-eyeballed.</p>
+<p><strong>Why roadmap:</strong> the rubric authoring + LLM call wiring + Sheet-surface output hasn't been built. The MPTS 2026 first instance produced match-only output without LLM judgement.</p>
+<h3 id="16-ranked-hit-list-for-show-colleague-operatorroadmap"><a class="toclink" href="#16-ranked-hit-list-for-show-colleague-operatorroadmap">1.6 Ranked hit list for show colleague <code>[OPERATOR][ROADMAP]</code></a></h3>
+<p>Combine past-contact matches + LLM-judged-relevant companies into a single ranked hit list, hand off to the WMP colleague attending the show.</p>
+<p><strong>Why roadmap:</strong> Step 1.5 is roadmap, so the consolidated hit list is roadmap. MPTS 2026 hit list was past-contact-only.</p>
+<h3 id="17-converge-or-terminate"><a class="toclink" href="#17-converge-or-terminate">1.7 → CONVERGE (or terminate)</a></h3>
+<p>Mode 1 can either:
+- Terminate at hit-list hand-off (one-off trade show response), OR
+- Feed forward into Mode 2 to find specific people at the qualified companies (<code>[ROADMAP]</code> — bridging is conceptual)</p>
+<hr />
+<h2 id="mode-2-industry-persona-targeting-current-priority"><a class="toclink" href="#mode-2-industry-persona-targeting-current-priority">Mode 2 — Industry Persona Targeting <code>[CURRENT PRIORITY]</code></a></h2>
+<p><strong>Entry condition:</strong> Operator wants to build an industry-defined cohort. Live campaign instances drive this mode's priority status (per <code>BD_ENGINE_OPERATIONAL_MODES.md</code> priority order).</p>
+<h3 id="21-campaign-brief-operatorbuilt-structured-dict-roadmap-natural-language-conversion"><a class="toclink" href="#21-campaign-brief-operatorbuilt-structured-dict-roadmap-natural-language-conversion">2.1 Campaign brief <code>[OPERATOR][BUILT — structured dict; ROADMAP — natural-language conversion]</code></a></h3>
+<p>Operator authors a <code>CampaignBrief</code> dataclass (currently structured; LLM-conversion-from-natural-language is the next pack). Fields: industries, functions, seniority levels, headcount bands, company types, years-at-company / -in-position / -of-experience, headquarters, regions, profile languages, INCLUDE / EXCLUDE titles, plus three "recent signal" booleans (recently changed jobs, posted on LinkedIn, in the news).</p>
+<p><strong>Shape definition:</strong> <code>scripts/zoominfo/utils/populate_sheet_from_brief.py</code> (the <code>CampaignBrief</code> dataclass).</p>
+<p><strong>Roadmap:</strong> natural-language → structured-brief LLM layer. Two clean steps rather than one complex one.</p>
+<h3 id="22-llm-title-research-llmautobuilt"><a class="toclink" href="#22-llm-title-research-llmautobuilt">2.2 LLM title research <code>[LLM][AUTO][BUILT]</code></a></h3>
+<p>LLM web-research on industry-specific titles. Five anchored query patterns proven across Pack A (Pharma Internal Comms) and Pack B (Consumer Goods Product Design):
+1. Standard titles for the function
+2. Vendor-side specific titles
+3. Buyer-side specific titles
+4. Industry-vocabulary regional variants
+5. Adjacent / borderline roles</p>
+<p>Output: candidate titles annotated with reasoning per Who / How / Why axis.</p>
+<p><strong>Sister scripts:</strong> <code>scripts/zoominfo/workflows/pack_a_pharma_internal_comms_search.py</code>, <code>scripts/zoominfo/workflows/pack_b_consumer_goods_product_design_search.py</code>.</p>
+<p><strong>Methodology utility:</strong> <code>scripts/zoominfo/utils/title_variant_normalisation.py</code> — normalises slash-/spelling-/abbreviation-variant titles before INCLUDE/EXCLUDE decisions.</p>
+<h3 id="23-include-borderline-exclude-proposal-review-operatorbuilt"><a class="toclink" href="#23-include-borderline-exclude-proposal-review-operatorbuilt">2.3 INCLUDE / Borderline / EXCLUDE proposal review <code>[OPERATOR][BUILT]</code></a></h3>
+<p>LLM produces three blocks with reasoning. Operator reviews — accepts, refines, or sends back. <strong>Eyeball-at-gates:</strong> this is one of the highest-leverage gates in the engine. Accumulated EXCLUDE-term discipline lands here.</p>
+<p><strong>Methodology utility:</strong> <code>scripts/zoominfo/utils/exclude_term_discipline.py</code> — applies word-boundary EXCLUDE matching (prevents <code>Quality</code> matching <code>Equality</code>-style false positives), compound-form discipline (<code>Internal Comms</code> vs <code>Internal Communications</code>).</p>
+<p><strong>Knowledge entries:</strong>
+- <code>docs/conversations/knowledge/2026-05-12-exclude-lists-are-cohort-specific.md</code>
+- <code>docs/conversations/knowledge/2026-05-12-title-variant-normalisation-discipline.md</code></p>
+<h3 id="24-refinement-loop-operatorllmbuilt-pack-a-round-1-2-25-pattern"><a class="toclink" href="#24-refinement-loop-operatorllmbuilt-pack-a-round-1-2-25-pattern">2.4 Refinement loop <code>[OPERATOR][LLM][BUILT — Pack A Round 1 → 2 → 2.5 pattern]</code></a></h3>
+<p>When Round 1 surfaces gaps (missing role families, borderline-block too thick, EXCLUDE-band false positives), iterate: refined prompt → new Round 2 proposal → operator review → optional Round 2.5 narrow fix. Pack A pharma internal comms scored 52→63/100 Recommended after Round-2 refinements; Pack B consumer goods product design completed similarly.</p>
+<h3 id="25-duplicate-sales-nav-sheet-autobuilt"><a class="toclink" href="#25-duplicate-sales-nav-sheet-autobuilt">2.5 Duplicate Sales Nav Sheet <code>[AUTO][BUILT]</code></a></h3>
+<p>Operator-approved cohort triggers Sheet duplication. Duplicator scripts: <code>scripts/zoominfo/workflows/pack_a_duplicate_sales_nav_sheet.py</code>, <code>pack_b_duplicate_sales_nav_sheet.py</code> (per-cohort variants).</p>
+<p>Master Sheet: <code>[REDACTED-SHEET-ID]</code>. Hard-refuse at code level to write to master.</p>
+<h3 id="26-populate_sheet_from_brief-autobuilt-2026-05-13"><a class="toclink" href="#26-populate_sheet_from_brief-autobuilt-2026-05-13">2.6 populate_sheet_from_brief <code>[AUTO][BUILT 2026-05-13]</code></a></h3>
+<p>Generalised populator writes every populatable tab of the duplicate Sheet from the <code>CampaignBrief</code>: <code>Query [Build]</code> master toggles (B5:B26), <code>[Industries]</code> (444 rows, L/M toggles), <code>[Function]</code> (26 rows, B/C toggles), <code>[Company &amp; Person]</code> (9 sub-blocks across rows 5-50), and <code>[JobTitle]</code> (delegated to <code>populate_jobtitle_tab.py</code>).</p>
+<p><strong>Closes SHEET-DUPLICATION-TOGGLE-RESET-001</strong> — defensive reset of every populatable tab. Master toggles in <code>Query [Build]!B</code> flipped to match the populated content; brief-unmentioned filters explicitly reset to FALSE. A duplicate cannot inherit a non-zero filter contribution from the master that the brief didn't authorise.</p>
+<p><strong>Integrity verification:</strong> SHA-256 of formula-only ranges before vs. after the batchUpdate, per tab. Bit-identical hashes confirm the URL composer machinery and sacred encoding maps are untouched.</p>
+<p><strong>Sister scripts:</strong>
+- <code>scripts/zoominfo/utils/populate_sheet_from_brief.py</code>
+- <code>scripts/zoominfo/utils/populate_jobtitle_tab.py</code>
+- <code>config/linkedin_region_urns.toml</code> (URN resolver, seed minimal — extended as new regions appear)</p>
+<p><strong>Knowledge entries:</strong>
+- <code>docs/conversations/knowledge/2026-05-13-full-sheet-programmatic-population.md</code>
+- <code>docs/conversations/knowledge/2026-05-13-jobtitle-tab-programmatic-population.md</code>
+- <code>docs/conversations/knowledge/2026-05-13-function-tab-supports-exclude-toggles.md</code> (capability finding from Phase A discovery)</p>
+<h3 id="27-operator-pastes-fresh-seed-url-operatorpartial"><a class="toclink" href="#27-operator-pastes-fresh-seed-url-operatorpartial">2.7 Operator pastes fresh seed URL <code>[OPERATOR][PARTIAL]</code></a></h3>
+<p>The duplicate Sheet's sessionId inherits from master and likely expires. Operator manually pastes a fresh Sales Nav seed URL into <code>Query [Build]!I5</code> (optionally pre-supplied via <code>CampaignBrief.fresh_seed_url</code>).</p>
+<p><strong>Roadmap:</strong> auto-acquire fresh sessionId via authenticated session capture (out of scope for current scripts).</p>
+<h3 id="28-sheet-composes-sales-nav-url-autobuilt"><a class="toclink" href="#28-sheet-composes-sales-nav-url-autobuilt">2.8 Sheet composes Sales Nav URL <code>[AUTO][BUILT]</code></a></h3>
+<p>The Sheet's URL composer machinery — driven by 21-row filter-type toggle column at <code>Query [Build]!B5:B26</code> (row 23 is the documented blank gap), per-tab fragment columns, and the central aggregator at <code>Query [Build]!I18</code> — produces a complete Sales Navigator search URL.</p>
+<p><strong>Structural knowledge:</strong> <code>docs/conversations/knowledge/2026-05-12-sales-nav-url-builder-discovery.md</code>.</p>
+<h3 id="29-phantombuster-search-export-autobuilt-validated-2026-05-13"><a class="toclink" href="#29-phantombuster-search-export-autobuilt-validated-2026-05-13">2.9 PhantomBuster Search Export <code>[AUTO][BUILT — validated 2026-05-13]</code></a></h3>
+<p>PhantomBuster Search Export Phantom (agent ID <code>[REDACTED-PB-AGENT]</code>) takes the composed Sales Nav URL and scrapes search-result profile URLs. Validated end-to-end 2026-05-13 across 20 profiles.</p>
+<p><strong>Anti-hallucination flag:</strong> agent ID carried from briefing-pack source; re-verify in the PB account before any live re-launch.</p>
+<p><strong>Knowledge entry:</strong> <code>docs/conversations/knowledge/2026-05-12-phantombuster-sales-nav-harvest-discovery.md</code>.</p>
+<h3 id="210-phantombuster-bulk-profile-scraper-autobuilt"><a class="toclink" href="#210-phantombuster-bulk-profile-scraper-autobuilt">2.10 PhantomBuster Bulk Profile Scraper <code>[AUTO][BUILT]</code></a></h3>
+<p>If cohort size warrants, profile-URL list from Step 2.9 feeds the Bulk Profile Scraper (agent ID <code>[REDACTED-PB-AGENT]</code>). Per-profile enrichment data lands in BigQuery.</p>
+<h3 id="211-harvest_bulk_profile_results-in-bigquery-autobuilt-table-landed"><a class="toclink" href="#211-harvest_bulk_profile_results-in-bigquery-autobuilt-table-landed">2.11 harvest_bulk_profile_results in BigQuery <code>[AUTO][BUILT — table landed]</code></a></h3>
+<p>Per-profile enrichment results materialise in BQ table <code>harvest_bulk_profile_results</code> (verification specifics pending Block 4 of the governance audit verification session).</p>
+<h3 id="212-llm-career-path-industrial-design-relevance-judgement-llmroadmap"><a class="toclink" href="#212-llm-career-path-industrial-design-relevance-judgement-llmroadmap">2.12 LLM career-path + industrial-design-relevance judgement <code>[LLM][ROADMAP]</code></a></h3>
+<p>Two roadmap LLM filters between harvest and verification:
+- <strong>Google snippet career-path filter</strong> — does the candidate's surrounding context confirm cohort fit?
+- <strong>Industrial-design-relevance rubric</strong> — applied per WMP capability match (the How axis)</p>
+<p><strong>Why roadmap:</strong> the rubric authoring and Google-snippet wiring are not yet built. Current Mode 2 flow hands off post-harvest directly into convergence-phase variance triage.</p>
+<h3 id="213-converge"><a class="toclink" href="#213-converge">2.13 → CONVERGE</a></h3>
+<p>Mode 2 hands off into shared convergence infrastructure (qualification → enrichment → outreach) at Step 2.11 (today) or after the roadmap LLM filters (when Step 2.12 lands).</p>
+<hr />
+<h2 id="convergence-qualification-enrichment-outreach"><a class="toclink" href="#convergence-qualification-enrichment-outreach">Convergence: Qualification → Enrichment → Outreach</a></h2>
+<p>Both modes route through these shared steps. Mode 1 typically converges with a smaller cohort (past-contact matches plus roadmap LLM-judged candidates); Mode 2 typically converges with a larger harvested cohort that needs more aggressive SQL stacking.</p>
+<h3 id="31-operator-variance-triage-operatorpartial-currently-manual"><a class="toclink" href="#31-operator-variance-triage-operatorpartial-currently-manual">3.1 Operator variance triage <code>[OPERATOR][PARTIAL — currently manual]</code></a></h3>
+<p>Step 8 from the operator's accumulated manual workflow. Cross-source disagreements surface: LinkedIn-claimed company vs ZoomInfo current-company vs operator-known recent move; seniority transitions; ambiguous title-to-function maps. Operator adjudicates.</p>
+<p><strong>Current state:</strong> manual review in operator-owned Sheets / SQL surfaces.</p>
+<p><strong>Roadmap:</strong> codification of variance-triage as a structured surface (separate pack).</p>
+<h3 id="32-bigquery-sql-stacking-ranking-operator-auto-hybridbuilt-operator-owned-queries"><a class="toclink" href="#32-bigquery-sql-stacking-ranking-operator-auto-hybridbuilt-operator-owned-queries">3.2 BigQuery SQL stacking + ranking <code>[OPERATOR / AUTO hybrid][BUILT — operator-owned queries]</code></a></h3>
+<p>High-volume cohorts pre-filter via SQL stacking before credit-bearing enrichment fires. Operator-owned ranking criteria stack: senior-most per company per geography per service area; campaign-tagging for cross-campaign deduplication.</p>
+<p><strong>Architectural commitment #3 of <code>BD_ENGINE_OPERATIONAL_MODES.md</code></strong> — the cost-discipline layer that makes 100K+ record datasets workable. The actual stacking queries are operator-owned and largely not yet in repo; cross-reference for future codification: <code>Core/BigQuery-Toolchain/</code> (MODULE_REGISTRY #12).</p>
+<h3 id="33-zoominfo-search-then-enrich-verification-autobuilt"><a class="toclink" href="#33-zoominfo-search-then-enrich-verification-autobuilt">3.3 ZoomInfo search-then-enrich verification <code>[AUTO][BUILT]</code></a></h3>
+<p>Stacked cohort hits ZoomInfo via the verified workflow. The <code>search-then-enrich</code> pattern: search by stable identifiers first (LinkedIn URL, email domain + name), enrich only on positive search match.</p>
+<p><strong>Sister script:</strong> <code>scripts/zoominfo/workflows/search_then_enrich.py</code>.</p>
+<p><strong>Trial close state:</strong> ZoomInfo trial closed 2026-05-11 with 162 credits reserved; 85 records in free re-refresh window until 2027-05-11; production access pattern decision queued.</p>
+<h3 id="34-multi-channel-filter-autobuilt"><a class="toclink" href="#34-multi-channel-filter-autobuilt">3.4 Multi-channel filter <code>[AUTO][BUILT]</code></a></h3>
+<p>Filter for prospects with both email AND direct phone present (Mode 4 reply discipline depends on multi-channel availability). Prospects with email-only proceed at lower priority; phone-only proceed at lowest.</p>
+<h3 id="35-final-cohort-approval-operatorbuilt"><a class="toclink" href="#35-final-cohort-approval-operatorbuilt">3.5 Final cohort approval <code>[OPERATOR][BUILT]</code></a></h3>
+<p><strong>Eyeball-at-gates — non-negotiable.</strong> Before any cost-bearing outreach orchestration fires at scale, operator approves the final cohort list. Architectural commitment #1: the system NEVER makes bulk decisions on contact / company inclusion without operator approval.</p>
+<h3 id="36-outreach-orchestration-auto-operatorpartial-mode-4"><a class="toclink" href="#36-outreach-orchestration-auto-operatorpartial-mode-4">3.6 Outreach orchestration <code>[AUTO + OPERATOR][PARTIAL — Mode 4]</code></a></h3>
+<p>Approved cohort feeds the Mode 4 (Ongoing Campaign Maintenance) infrastructure: Mailgun dispatch (currently dormant), LinkedIn cron family (operational), Pipeline C draft generation (V1 operational; V2 four-stage Draft / Judge / Gate / Dispatch roadmap per <code>docs/specs/STRATEGIC_COMMS_GENERATION_LAYER.md</code>).</p>
+<p><strong>Per-reply operator gate</strong> applies under tiered autonomy until persona modelling + shadow calibration sign-off for autonomous V2 dispatch.</p>
+<hr />
+<h2 id="methodology-overlay-annotations"><a class="toclink" href="#methodology-overlay-annotations">Methodology overlay annotations</a></h2>
+<p>These disciplines apply across the workflow — not at any single step. The mermaid subgraph at the top groups them; this section explains where each lands.</p>
+<h3 id="title-variant-normalisation"><a class="toclink" href="#title-variant-normalisation">Title-variant normalisation</a></h3>
+<p>Step 2.2 (LLM title research) and Step 2.3 (proposal review). Slash-/spelling-/abbreviation-variant titles are normalised before INCLUDE/EXCLUDE decisions, so the operator reviews canonical forms not noisy variants.</p>
+<p><strong>Where:</strong> <code>scripts/zoominfo/utils/title_variant_normalisation.py</code>. <strong>Knowledge entry:</strong> <code>docs/conversations/knowledge/2026-05-12-title-variant-normalisation-discipline.md</code>.</p>
+<h3 id="word-boundary-exclude"><a class="toclink" href="#word-boundary-exclude">Word-boundary EXCLUDE</a></h3>
+<p>Step 2.3 (proposal review) and Step 2.6 (Sheet population — EXCLUDE toggles). Word-boundary regex matching prevents partial-string false positives (<code>Quality</code> matching <code>Equality</code>).</p>
+<p><strong>Where:</strong> <code>scripts/zoominfo/utils/exclude_term_discipline.py</code>.</p>
+<h3 id="compound-form-discipline"><a class="toclink" href="#compound-form-discipline">Compound-form discipline</a></h3>
+<p>Step 2.3 review. <code>Internal Comms</code> and <code>Internal Communications</code> are not interchangeable for INCLUDE decisions — operator INCLUDES both compound forms; EXCLUDES single-word forms that would over-match.</p>
+<p><strong>Where:</strong> captured inline in Pack A / Pack B workflow scripts plus the title-variant discipline knowledge entry.</p>
+<h3 id="eyeball-at-gates"><a class="toclink" href="#eyeball-at-gates">Eyeball-at-gates</a></h3>
+<p>Every <code>[OPERATOR]</code> tag in this map is an eyeball-at-gates application. Architectural commitment #1 of <code>BD_ENGINE_OPERATIONAL_MODES.md</code>. The system NEVER makes bulk decisions without operator approval at the gate.</p>
+<h3 id="who-how-why-qualification"><a class="toclink" href="#who-how-why-qualification">Who / How / Why qualification</a></h3>
+<p>Step 2.2 (LLM title research) outputs reasoning addressing each axis where evidence exists. Step 2.3 review applies the framework. Step 3.5 final cohort approval re-applies it.</p>
+<p><strong>Reference:</strong> <code>BD_ENGINE_OPERATIONAL_MODES.md</code> Commitment #2.</p>
+<h3 id="defensive-reset-sheet-duplication-toggle-reset-001"><a class="toclink" href="#defensive-reset-sheet-duplication-toggle-reset-001">Defensive reset (SHEET-DUPLICATION-TOGGLE-RESET-001)</a></h3>
+<p>Step 2.6 (populate_sheet_from_brief). Empty list in the <code>CampaignBrief</code> means <em>do not constrain by this filter</em> — every toggle in the corresponding tab/block FALSE, master switch FALSE. A duplicate cannot inherit a non-zero filter contribution that the brief didn't authorise. Closes the named defect.</p>
+<p><strong>Where:</strong> <code>scripts/zoominfo/utils/populate_sheet_from_brief.py</code>. <strong>Resolved decision file:</strong> <code>decisions/queue/2026-05-13-claude-w1-pack-phantombuster-harvest-test-pharma-20-cli01-sheet-duplication-toggle-reset-001.md</code>.</p>
+<hr />
+<h2 id="whats-roadmap-vs-built-summary-table"><a class="toclink" href="#whats-roadmap-vs-built-summary-table">What's roadmap vs built — summary table</a></h2>
+<p>Single comprehensive view across both modes.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Mode</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1 Identify show</td>
+<td>Mode 1</td>
+<td>BUILT</td>
+<td>Operator-selected; ad-hoc per show</td>
+</tr>
+<tr>
+<td>1.2 Scrape exhibitor list</td>
+<td>Mode 1</td>
+<td>BUILT (ASP.events) / PARTIAL (other)</td>
+<td><code>temp/mpts_scraper.py</code>; codification pending second show</td>
+</tr>
+<tr>
+<td>1.3 Domain enrichment</td>
+<td>Mode 1</td>
+<td>BUILT (JSON-LD)</td>
+<td>Google Search API fallback roadmap</td>
+</tr>
+<tr>
+<td>1.4 Past-contact fuzzy match</td>
+<td>Mode 1</td>
+<td>BUILT</td>
+<td>rapidfuzz token_set_ratio ≥95</td>
+</tr>
+<tr>
+<td>1.5 LLM website-judgement</td>
+<td>Mode 1</td>
+<td>ROADMAP</td>
+<td>Rubric authoring + LLM wiring not built</td>
+</tr>
+<tr>
+<td>1.6 Ranked hit list</td>
+<td>Mode 1</td>
+<td>ROADMAP</td>
+<td>Depends on 1.5</td>
+</tr>
+<tr>
+<td>2.1 Campaign brief</td>
+<td>Mode 2</td>
+<td>BUILT (structured) / ROADMAP (NL-conversion)</td>
+<td><code>CampaignBrief</code> dataclass</td>
+</tr>
+<tr>
+<td>2.2 LLM title research</td>
+<td>Mode 2</td>
+<td>BUILT</td>
+<td>Pack A/B workflow scripts; 5 anchored query patterns</td>
+</tr>
+<tr>
+<td>2.3 Proposal review</td>
+<td>Mode 2</td>
+<td>BUILT</td>
+<td>Operator eyeball-at-gates</td>
+</tr>
+<tr>
+<td>2.4 Refinement loop</td>
+<td>Mode 2</td>
+<td>BUILT</td>
+<td>Round 1 → 2 → 2.5 pattern</td>
+</tr>
+<tr>
+<td>2.5 Sheet duplication</td>
+<td>Mode 2</td>
+<td>BUILT</td>
+<td>Pack A / Pack B duplicator scripts</td>
+</tr>
+<tr>
+<td>2.6 populate_sheet_from_brief</td>
+<td>Mode 2</td>
+<td>BUILT (2026-05-13)</td>
+<td>Closes TOGGLE-RESET-001</td>
+</tr>
+<tr>
+<td>2.7 Fresh seed URL paste</td>
+<td>Mode 2</td>
+<td>PARTIAL</td>
+<td>Auto-acquire roadmap</td>
+</tr>
+<tr>
+<td>2.8 Sheet composes URL</td>
+<td>Mode 2</td>
+<td>BUILT</td>
+<td>URL composer machinery</td>
+</tr>
+<tr>
+<td>2.9 PB Search Export</td>
+<td>Mode 2</td>
+<td>BUILT</td>
+<td>Agent <code>[REDACTED-PB-AGENT]</code></td>
+</tr>
+<tr>
+<td>2.10 PB Bulk Profile Scraper</td>
+<td>Mode 2</td>
+<td>BUILT</td>
+<td>Agent <code>[REDACTED-PB-AGENT]</code></td>
+</tr>
+<tr>
+<td>2.11 harvest_bulk_profile_results</td>
+<td>Mode 2</td>
+<td>BUILT (table landed)</td>
+<td>Verification specifics pending Block 4 governance audit</td>
+</tr>
+<tr>
+<td>2.12 LLM career-path + relevance</td>
+<td>Mode 2</td>
+<td>ROADMAP</td>
+<td>Rubric + Google-snippet wiring not built</td>
+</tr>
+<tr>
+<td>3.1 Variance triage</td>
+<td>Shared</td>
+<td>PARTIAL (manual)</td>
+<td>Codification roadmap</td>
+</tr>
+<tr>
+<td>3.2 SQL stack + rank</td>
+<td>Shared</td>
+<td>BUILT (operator-owned)</td>
+<td>Queries largely not in repo</td>
+</tr>
+<tr>
+<td>3.3 ZoomInfo verify</td>
+<td>Shared</td>
+<td>BUILT</td>
+<td><code>search_then_enrich.py</code></td>
+</tr>
+<tr>
+<td>3.4 Multi-channel filter</td>
+<td>Shared</td>
+<td>BUILT</td>
+<td>Email + phone present</td>
+</tr>
+<tr>
+<td>3.5 Final cohort approval</td>
+<td>Shared</td>
+<td>BUILT</td>
+<td>Eyeball-at-gates</td>
+</tr>
+<tr>
+<td>3.6 Outreach orchestration</td>
+<td>Shared</td>
+<td>PARTIAL</td>
+<td>Mailgun dormant; LinkedIn live; Pipeline C v1 only</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Aggregate split:</strong> 19 BUILT (some with PARTIAL caveats) / 4 PARTIAL / 5 ROADMAP / 24 total + 4 shared = 28 steps mapped.</p>
+<hr />
+<h2 id="cross-references"><a class="toclink" href="#cross-references">Cross-references</a></h2>
+<h3 id="per-step-script-paths"><a class="toclink" href="#per-step-script-paths">Per-step script paths</a></h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.2 / 1.3</td>
+<td><code>temp/mpts_scraper.py</code>, <code>temp/mpts_page1.html</code></td>
+</tr>
+<tr>
+<td>2.2 / 2.3</td>
+<td><code>scripts/zoominfo/workflows/pack_a_pharma_internal_comms_search.py</code></td>
+</tr>
+<tr>
+<td>2.2 / 2.3</td>
+<td><code>scripts/zoominfo/workflows/pack_b_consumer_goods_product_design_search.py</code></td>
+</tr>
+<tr>
+<td>2.5</td>
+<td><code>scripts/zoominfo/workflows/pack_a_duplicate_sales_nav_sheet.py</code></td>
+</tr>
+<tr>
+<td>2.5</td>
+<td><code>scripts/zoominfo/workflows/pack_b_duplicate_sales_nav_sheet.py</code></td>
+</tr>
+<tr>
+<td>2.6</td>
+<td><code>scripts/zoominfo/utils/populate_sheet_from_brief.py</code></td>
+</tr>
+<tr>
+<td>2.6</td>
+<td><code>scripts/zoominfo/utils/populate_jobtitle_tab.py</code></td>
+</tr>
+<tr>
+<td>2.6</td>
+<td><code>config/linkedin_region_urns.toml</code></td>
+</tr>
+<tr>
+<td>Methodology</td>
+<td><code>scripts/zoominfo/utils/title_variant_normalisation.py</code></td>
+</tr>
+<tr>
+<td>Methodology</td>
+<td><code>scripts/zoominfo/utils/exclude_term_discipline.py</code></td>
+</tr>
+<tr>
+<td>3.3</td>
+<td><code>scripts/zoominfo/workflows/search_then_enrich.py</code></td>
+</tr>
+<tr>
+<td>3.6 (V2 spec)</td>
+<td><code>docs/specs/STRATEGIC_COMMS_GENERATION_LAYER.md</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sheets-canonical-ids"><a class="toclink" href="#sheets-canonical-ids">Sheets (canonical IDs)</a></h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Sheet ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales Nav URL Builder MASTER</td>
+<td><code>[REDACTED-SHEET-ID]</code></td>
+</tr>
+<tr>
+<td>Pack A duplicate (Pharma Internal Comms)</td>
+<td><code>[REDACTED-SHEET-ID]</code></td>
+</tr>
+<tr>
+<td>Phase C test duplicate (Consumer Electronics UK)</td>
+<td><code>[REDACTED-SHEET-ID]</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="bigquery-tables-datasets"><a class="toclink" href="#bigquery-tables-datasets">BigQuery tables / datasets</a></h3>
+<ul>
+<li><code>[REDACTED-BQ-TABLE]</code> (198K rows; canonical contact identity graph)</li>
+<li><code>[REDACTED-BQ-TABLE]</code> (~56K; LinkedIn-side normalised)</li>
+<li><code>[REDACTED-BQ-TABLE]</code> (Mode 2 harvest landing)</li>
+<li><code>[REDACTED-BQ-TABLE]</code> (33,337 rows post-2026-05-25 rebuild; cross-channel history for match-back — canonical per FOUNDATION_THESIS §3)</li>
+</ul>
+<h3 id="knowledge-entries"><a class="toclink" href="#knowledge-entries">Knowledge entries</a></h3>
+<ul>
+<li><code>docs/conversations/knowledge/2026-05-13-mpts-exhibitor-scrape-match.md</code></li>
+<li><code>docs/conversations/knowledge/2026-05-13-jobtitle-tab-programmatic-population.md</code></li>
+<li><code>docs/conversations/knowledge/2026-05-13-full-sheet-programmatic-population.md</code></li>
+<li><code>docs/conversations/knowledge/2026-05-13-function-tab-supports-exclude-toggles.md</code></li>
+<li><code>docs/conversations/knowledge/2026-05-12-sales-nav-url-builder-discovery.md</code></li>
+<li><code>docs/conversations/knowledge/2026-05-12-phantombuster-sales-nav-harvest-discovery.md</code></li>
+<li><code>docs/conversations/knowledge/2026-05-12-exclude-lists-are-cohort-specific.md</code></li>
+<li><code>docs/conversations/knowledge/2026-05-12-title-variant-normalisation-discipline.md</code></li>
+<li><code>docs/conversations/knowledge/2026-05-13-strategic-pack-canonical-state-preflight.md</code> (methodology — applies to map-authoring discipline)</li>
+</ul>
+<h3 id="canonical-architecture-references"><a class="toclink" href="#canonical-architecture-references">Canonical architecture references</a></h3>
+<ul>
+<li><code>docs/strategy/BD_ENGINE_OPERATIONAL_MODES.md</code> (parent — four-mode overlay; this map illustrates Modes 1 + 2 in workflow form)</li>
+<li><code>docs/strategy/SYSTEM_ARCHITECTURE_AND_MODES.md</code> (grandparent — platform mode taxonomy)</li>
+<li><code>docs/strategy/RETROSPECTIVE_2026-05-11_TO_2026-05-13.md</code> (build narrative; how the engine got to its current state)</li>
+</ul>
+<h3 id="decision-queue-items-referenced"><a class="toclink" href="#decision-queue-items-referenced">Decision-queue items referenced</a></h3>
+<ul>
+<li><code>decisions/queue/2026-05-13-claude-w1-pack-phantombuster-harvest-test-pharma-20-cli01-sheet-duplication-toggle-reset-001.md</code> (resolved; closed by Step 2.6 in this map)</li>
+</ul>
+<hr />
+<h2 id="three-things-that-could-be-wrong-with-this-map"><a class="toclink" href="#three-things-that-could-be-wrong-with-this-map">Three things that could be wrong with this map</a></h2>
+<p>Filed per anti-hallucination discipline. Strategic shape is operator-confirmed; specifics below should be verified before downstream sessions assume currency.</p>
+<ol>
+<li>
+<p><strong>PhantomBuster agent IDs (<code>[REDACTED-PB-AGENT]</code>, <code>[REDACTED-PB-AGENT]</code>)</strong> — carried from the source briefing pack and sister knowledge entry, not re-verified against the running PB account in this session. Block 4 of the governance audit verification session will resolve. Until then, treat as point-in-time correct.</p>
+</li>
+<li>
+<p><strong>Mode 1 / Mode 2 bridging at "feed Mode 1 qualified companies into Mode 2 to find people"</strong> — this is conceptual in the map (and in <code>BD_ENGINE_OPERATIONAL_MODES.md</code>); no script implements the handoff. Future bridging may take a different shape than the linear <code>Mode 1 → Mode 2</code> flow implied here.</p>
+</li>
+<li>
+<p><strong>Step 2.12 (LLM career-path + relevance judgement) sequencing</strong> — placed between harvest and convergence-phase variance triage. The actual sequencing when Step 2.12 lands may be different (pre-harvest filter, post-ZoomInfo refinement, or methodology-overlay applied across multiple gates). The roadmap dependency is firm; the exact wiring is provisional.</p>
+</li>
+</ol>
+<hr />
+<h2 id="update-policy"><a class="toclink" href="#update-policy">Update policy</a></h2>
+<p>This map is canonical workflow reference. Updates require:</p>
+<ol>
+<li>Operator approval via explicit chat conversation</li>
+<li>A commit explaining the workflow shift</li>
+<li>Both the text steps AND the embedded mermaid regenerated to match (one canonical artefact; cannot drift between text and diagram)</li>
+<li>Cross-reference update in <code>BD_ENGINE_OPERATIONAL_MODES.md</code> if the workflow shift affects the four-mode definitions</li>
+</ol>
+<p>Sessions adding new steps, modes, or workflow patterns must update this map in the same commit (or file a backlog item in <code>decisions/queue/</code> if scope precludes).</p>
+<p>Because this map is <strong>operator-authored</strong> (not auto-regenerated like MAP-1 through MAP-7), it does NOT participate in <code>regenerate_all_maps.py</code>. The regen cadence does not refresh it; explicit pack-driven updates do.</p>
+<p><strong>Don't quietly update this map without an accompanying decision</strong> — same discipline as <code>SYSTEM_ARCHITECTURE_AND_MODES.md</code> and <code>BD_ENGINE_OPERATIONAL_MODES.md</code>.</p>
+</main>
+<footer class="doc-footer"><p><strong>WMP Creative</strong> Communication Intelligence Platform — cascade output binder.</p><p>Site generated 2026-07-06 15:31 UTC by <code>scripts/synthesis/render_cascade_site.py</code>. Cost: £0 (Claude Max subscription).</p><p>Source markdown: <code>docs/governance/maps/CAMPAIGN_ENGINE_WORKFLOW_MAP.md</code></p><p class="footer-strap">Operator: Dale Harper — Head of Business Development.</p></footer><script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true, theme:"default", flowchart:{curve:"basis"}});
+document.querySelectorAll('pre code.language-mermaid, pre code.mermaid').forEach(function(el){var div=document.createElement('div');div.className='mermaid';div.textContent=el.textContent;el.parentNode.parentNode.replaceChild(div,el.parentNode);});if(window.mermaid){mermaid.run();}</script></div>
+</body>
+</html>
