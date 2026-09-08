@@ -10,388 +10,134 @@
 </head>
 <body>
 <div class="container">
-<header class="site-header"><div class="row"><div class="brand-stack"><span class="brand-name">WMP Creative</span><span class="brand-sub">Communication Intelligence Platform — Cascade output binder</span></div><nav class="audience-switcher"><a href="../index.html">Overview</a><a href="../system-flow/index.html">System Flow</a><a href="../internal-management/index.html">Internal Management</a><a href="../future-employer-buyer/index.html" class="active">Future Employer / Buyer</a><a href="../plain-audience/index.html">Plain Audience</a></nav></div></header><nav class="variant-tabs"><a href="index.html">Audience overview</a><a href="synthesis.html" class="active">Synthesis</a><a href="appendix.html">Appendix</a><a href="faq.html">FAQ</a><a href="integrated.html">Integrated Document</a><a href="print.html">Single-page (print)</a></nav><h1>The Relationship Intelligence Platform</h1>
-<div class="doc-meta"><strong>Audience:</strong> Future Employer / Buyer · <strong>Variant:</strong> Synthesis<br><strong>Generated:</strong> 2026-07-06 16:36 UTC · <strong>Word count:</strong> 5,273 · <strong>Cost:</strong> £0 (Claude Max subscription)<br><strong>Source markdown:</strong> <code>docs/syntheses/2026-07-06/future-employer-buyer-synthesis-branded.md</code></div>
+<header class="site-header"><div class="row"><div class="brand-stack"><span class="brand-name">WMP Creative</span><span class="brand-sub">Communication Intelligence Platform — Cascade output binder</span></div><nav class="audience-switcher"><a href="../index.html">Overview</a><a href="../system-flow/index.html">System Flow</a><a href="../future-employer-buyer/index.html" class="active">Future Employer / Buyer</a></nav></div></header><nav class="variant-tabs"><a href="index.html">Audience overview</a><a href="synthesis.html" class="active">Synthesis</a><a href="print.html">Single-page (print)</a></nav><h1>WMP Creative Communication Intelligence Platform — Future Employer / Buyer Synthesis</h1>
+<div class="doc-meta"><strong>Audience:</strong> Future Employer / Buyer · <strong>Variant:</strong> Synthesis<br><strong>Generated:</strong> 2026-09-08 12:10 UTC · <strong>Word count:</strong> 5,077 · <strong>Cost:</strong> £0 (Claude Max subscription)<br><strong>Source markdown:</strong> <code>docs/syntheses/2026-09-08/future-employer-buyer-synthesis-branded.md</code></div>
 <nav class="toc"><div class="toc-title">Contents</div><div class="toc">
 <ul>
-<li><a href="#the-problem-the-platform-answers">The Problem the Platform Answers.</a></li>
-<li><a href="#evidence-of-capability">Evidence of Capability.</a></li>
-<li><a href="#the-architecture-in-three-layers">The Architecture in Three Layers.</a></li>
-<li><a href="#engineering-quality-signals">Engineering Quality Signals.</a></li>
-<li><a href="#the-strategic-thinking-pattern">The Strategic Thinking Pattern.</a></li>
-<li><a href="#the-autonomous-loop-architecture">The Autonomous Loop Architecture.</a></li>
-<li><a href="#replicability">Replicability.</a></li>
-<li><a href="#trajectory">Trajectory.</a></li>
-<li><a href="#operational-specified-conceptual">Operational. Specified. Conceptual.</a></li>
-<li><a href="#limitations-and-the-honest-reality">Limitations and the Honest Reality.</a></li>
-<li><a href="#futures">Futures.</a></li>
-<li><a href="#sister-documents">Sister Documents.</a></li>
-<li><a href="#provenance">Provenance.</a></li>
+<li><a href="#0-the-plain-english-headline">0 · The plain-English headline</a></li>
+<li><a href="#1-the-problem-and-why-this-approach-answers-it">1. The problem, and why this approach answers it</a></li>
+<li><a href="#2-the-platform-as-evidence-of-capability">2. The platform as evidence of capability</a></li>
+<li><a href="#3-the-architecture-in-three-layers">3. The architecture, in three layers</a></li>
+<li><a href="#4-engineering-quality-signals">4. Engineering-quality signals</a></li>
+<li><a href="#5-the-strategic-thinking-pattern">5. The strategic-thinking pattern</a></li>
+<li><a href="#6-the-autonomous-loop-architecture">6. The autonomous-loop architecture</a></li>
+<li><a href="#7-replicability-the-platform-as-portfolio-piece">7. Replicability — the platform as portfolio piece</a></li>
+<li><a href="#8-trajectory">8. Trajectory</a></li>
+<li><a href="#9-what-is-operational-specified-and-conceptual">9. What is operational, specified, and conceptual</a></li>
+<li><a href="#10-limitations-and-the-honest-reality">10. Limitations and the honest reality</a></li>
+<li><a href="#11-futures-synthesis-level">11. Futures (synthesis-level)</a></li>
+<li><a href="#12-sister-documents">12. Sister documents</a></li>
+<li><a href="#13-provenance">13. Provenance</a></li>
 </ul>
 </div>
 </nav>
 <main class="content">
-<h1 id="the-relationship-intelligence-platform"><a class="toclink" href="#the-relationship-intelligence-platform">The Relationship Intelligence Platform</a></h1>
-<p>Dale Harper built a multi-channel relationship intelligence platform from scratch — warehouse, pipelines, contact identity resolution, narrative generation, autonomous outreach architecture, and a governance layer — and ran it in production as a single operator.</p>
-<p>The platform ingests five communication channels into a single BigQuery warehouse, resolves every contact across those channels to a canonical identity via a six-priority waterfall, derives relationship narratives from the cross-channel record using a frontier LLM, and surfaces re-engagement drafts conditioned on that full history. It runs daily, costs under £20 per month in GCP infrastructure, and carries a governance layer — standing instructions, decision queue, daily integrity check, weekly reconciliation loop — that documents every decision, catches every drift, and keeps the architecture honest across months of incremental development. For a prospective employer or acquirer, the platform is not just a product. It is evidence of what Dale Harper builds when given agency over a complex technical problem.</p>
-<p><strong>What this is:</strong> A portfolio-grade relationship intelligence platform — multi-channel ingestion, six-priority contact identity resolution, LLM-powered relationship narrative generation, and a governed documentation system — built and operated by Dale Harper as Head of Business Development at WMP Creative.</p>
-<p><strong>Where it sits:</strong> Across the full BD technology stack: Google BigQuery as the canonical warehouse; Cloud Run as the deployment target for three always-on services; Google Cloud Scheduler driving 20+ automated jobs; five ingestion channels; three production pipelines; and a governance layer running a 17-step integrity check every morning.</p>
-<p><strong>Problem it solves:</strong> BD functions in business-to-business marketing services generate relationship signals across five channels simultaneously. No off-the-shelf tool resolves those signals into a coherent, queryable record of who knows whom and what has actually passed between them. This platform fills that gap.</p>
-<p><strong>Value claim:</strong> One operator built the intelligence layer that teams of analysts typically try and fail to maintain manually — and built it with production discipline, governance rigour, and an architecture that holds its shape as it scales.</p>
+<h1 id="wmp-creative-communication-intelligence-platform-future-employer-buyer-synthesis"><a class="toclink" href="#wmp-creative-communication-intelligence-platform-future-employer-buyer-synthesis">WMP Creative Communication Intelligence Platform — Future Employer / Buyer Synthesis</a></h1>
+<h2 id="0-the-plain-english-headline"><a class="toclink" href="#0-the-plain-english-headline">0 · The plain-English headline</a></h2>
+<p><strong>Tier 1 —</strong> One person, given agency, built a production-grade communication-intelligence platform that ingests years of business relationships across five channels, holds each of them at the moment it happened, and turns that record into disciplined, verifiable outreach.</p>
+<p><strong>Tier 2 —</strong> The platform answers a business-development problem no off-the-shelf tool solves: relationships that span careers, companies and channels, held as they truly were rather than flattened to who someone is today. The approach is descriptive-before-prescriptive — understand the whole picture first, then speak from it — and the build is governed like production infrastructure, not a prototype: fail-closed safety gates, an audit trail on every live action, and a self-describing register of everything that exists. It is the work of a business-development lead who reached for engineering when the tooling ran out.</p>
+<p><strong>What this is:</strong> A synthesis for a prospective employer, investor or acquirer evaluating Dale Harper and the WMP Creative platform as evidence of capability — what this person builds with agency, and what having them on a team or in a portfolio would mean.</p>
+<p><strong>Where it sits:</strong> The Future Employer / Buyer track of the platform's audience-synthesis cascade, compiled from the source-of-truth corpus (<code>docs/compiled/MASTER_COMPILED.md</code>) under the Mechanism 6 post-synthesis validator.</p>
+<p><strong>Problem it solves:</strong> A CV asserts capability; this document evidences it — each claim points to a concrete artefact in the corpus a reader can verify, so the reader can judge the operator's strategic and engineering pattern from delivery, not adjectives.</p>
+<p><strong>Value claim:</strong> The platform is a working demonstration that a single operator can hold a complex, multi-system build to production standards — safety, governance, validation and honest self-assessment — while still shipping live outward-facing outcomes. That combination of strategic framing and engineering discipline at solo scale is the thing worth hiring or backing.</p>
 <hr />
-<h2 id="the-problem-the-platform-answers"><a class="toclink" href="#the-problem-the-platform-answers">The Problem the Platform Answers.</a></h2>
-<p><em>The gap between what CRMs record and what actually happened.</em></p>
-<p>Every professional services firm running a BD function produces the same kind of data. Emails arrive and leave. LinkedIn conversations happen. Calls are logged. Website visits occur. CRM entries get created, updated, and — much of the time — forgotten. The data exists. The intelligence does not.</p>
-<p>The reason is structural. CRM systems record what operators tell them, not what the communication itself contains. They do not resolve a person's email address to their LinkedIn URL and their CRM contact record to produce a single canonical identity. They do not classify a message as an outbound introduction, an inbound expression of interest, or a warm follow-up. They do not sequence all of a contact's interactions chronologically across five channels to produce an engagement trajectory. And they do not derive a relationship narrative: a grounded account of where a relationship stands, how it got there, and what should happen next.</p>
-<p>business-to-business marketing services BD work creates this problem at volume. A campaign across two to three thousand contacts, running across LinkedIn, email, and phone over nine months, generates tens of thousands of individual interaction records distributed across PhantomBuster, Outlook, a CRM, and several spreadsheets. By the time a contact replies to message six in an automated sequence, the operator has no coherent picture of everything that has passed between them. The OPERATIONAL_CONTEXT document describes exactly this breakdown, with the specific symptoms, the specific root cause, and the decision to build rather than buy.</p>
-<p>This is the problem the platform exists to solve — not abstractly, but in a real BD function that was experiencing it. The requirements are grounded in verified operational reality. That is worth noting for a prospective employer or acquirer: the architecture was not designed from first principles in the abstract. It was designed in response to a documented operational breakdown, which means its scope is disciplined and its priorities are grounded.</p>
-<p>The architectural response is built on four commitments, each protected as load-bearing in <code>FOUNDATION_THESIS.md</code>:</p>
+<h2 id="1-the-problem-and-why-this-approach-answers-it"><a class="toclink" href="#1-the-problem-and-why-this-approach-answers-it">1. The problem, and why this approach answers it</a></h2>
+<p>Every business-development function eventually hits the same wall. The relationships that matter most are the ones that have run for years — a contact met at one company, followed to a second, re-met at a trade show, corresponded with by email, connected to on LinkedIn, phoned once, whose firm later visited the website twice. Conventional customer-relationship and communication tools cannot hold that history honestly. They treat <em>current company</em> as the truth and overwrite it on every refresh, so the context of each past interaction — who that person was <em>at the time</em> — is silently compressed away. The multi-channel reality is fragmented across separate inboxes, a LinkedIn scrape, a phone log and a web-analytics export, none of which reconcile to one another. When it comes time to reach back out, the operator is left reconstructing from memory a history the tools should have held.</p>
+<p>The platform addresses that gap directly, and it does so by refusing the shortcut. Its centre of gravity is communication intelligence: ingest communications data across every channel into one canonical layer; resolve identity across years and job changes so a person is one person no matter how many companies and addresses they have moved through; hold each record in the context of the moment it landed; derive intelligence from the whole cross-channel picture; and only then generate outward communication back. The defining architectural insight — carried verbatim through every tier of the platform's own documentation — is <em>snapshot-aware sequencing</em>: the analytical layer joins each message to the company assignment that was active at that message's date, not to the contact's present employer. A generic system shows you only where a contact works now; this platform shows you where they worked when each individual message landed. That is a materially harder problem, and it is the problem the whole chronicle-table architecture exists to answer.</p>
+<p>Why does the harder problem matter to a business? Because relationship value is cumulative and context-dependent. The reason to re-approach a contact is almost always something in the shared history — a project you worked adjacent to, a role they held when you last spoke, a thread that went quiet for a reason worth remembering. A tool that has overwritten that context cannot help you say the true, specific thing; it can only help you say the generic thing, which is the thing that gets ignored. Holding the history as it was is therefore not an engineering nicety — it is the precondition for outreach that reads as considered rather than automated.</p>
+<p>The pattern this reveals about the operator is the one worth naming first. Faced with a function-level gap, the response was not to buy another tool and live with its compromises, nor to write a quick script that would rot in a month. It was to model the actual problem — relationship continuity across careers and channels — and build the substrate that a genuine solution requires, in the right order, with the discipline to keep it honest. That is strategic pattern-recognition expressed as an engineering decision, and it recurs everywhere in the build.</p>
+<h2 id="2-the-platform-as-evidence-of-capability"><a class="toclink" href="#2-the-platform-as-evidence-of-capability">2. The platform as evidence of capability</a></h2>
+<p>Read as a portfolio piece, the platform demonstrates three things at once, and it is their combination — not any one of them alone — that is unusual for a solo build.</p>
+<p>First, <strong>strategic framing.</strong> The build is explicitly <em>descriptive-before-prescriptive</em>: the platform's foundational commitment, recorded in <code>docs/FOUNDATION_THESIS.md</code>, is that intelligence is derived from the unified record before any campaign engine is allowed to act on it. The campaign layer is a downstream consumer of the platform, never the platform's reason for existing. That ordering is a strategic choice with real discipline behind it. It is far easier — and far more tempting — to build the exciting outreach layer first, demonstrate it to an audience, and retrofit the data underneath later. The operator did the reverse, and protected the ordering as a first-class commitment, because a campaign engine that speaks from a shallow or wrong picture of a relationship does damage that is expensive to undo. Getting the sequence right is a judgement about where the real risk lives.</p>
+<p>Second, <strong>engineering quality.</strong> The mandatory engineering standard applied across the codebase is stated plainly and enforced in practice, and it reads like the checklist of someone who has been burned by production before. No single record may crash a batch: every item in a processing loop is wrapped so that one bad record is logged and skipped, and a run of N items always completes N iterations. All external data is treated as untrusted, with null and type checks before any field is used in an expression. All input and output carries retry with backoff. Provider and schema constraints are validated before the processing loop, not discovered inside it. Any long job checkpoints and resumes, so a killed process never re-does completed work or loses data. Concurrency is planned from the start, bounded by a semaphore, with shared state protected. Every batch process logs a start line, periodic progress, errors with enough context to diagnose without re-running, and a summary at completion. These are not aspirations pinned to a wiki; they are the habits of someone who has felt the cost of a run that dies at item 4,000 of 5,000 and has decided to pay the defensive-coding cost up front, every time.</p>
+<p>Third, <strong>governance.</strong> The platform is built to be <em>registered at creation, gated at execution, and watched in operation</em>. Anything that can send an email, spend money, write live data or run on a schedule passes through fail-closed gates before it is allowed to act. Roughly one hundred standing instructions codify the non-negotiable operating rules, indexed in <code>docs/governance/standing-instructions/INDEX.md</code>. A grounding contract requires any live action to replay a recorded golden path rather than a hand-assembled sequence, and to halt outright if that path cannot run. This is the part most solo builds never reach, because it is invisible until the day it saves you: the discipline that keeps a complex system from quietly drifting into confidently-wrong behaviour when the person running it is tired, or moving fast, or certain they remember how something works.</p>
+<p>The reader does not have to take any of these on faith, and that is deliberate. Every one of them resolves to an artefact in the corpus a reader can open and check: the engineering standard to <code>CLAUDE.md</code>; the descriptive-before-prescriptive commitment to the Foundation Thesis; the governance model to <code>docs/governance/2026-05-02-WMX-GOVERNANCE-MODEL.md</code>; the standing-instruction library to its index. Demonstrating rather than claiming is the operating principle of the whole document, because it is the operating principle of the whole build.</p>
+<h2 id="3-the-architecture-in-three-layers"><a class="toclink" href="#3-the-architecture-in-three-layers">3. The architecture, in three layers</a></h2>
+<p>The platform reads cleanly as three layers, and the honest status of each matters as much as its design. A reader evaluating capability should weigh not only what is built but whether the builder can tell you truthfully what is built and what is not.</p>
+<p><strong>Layer 1 — operational ingestion (operational).</strong> Communications land from five active channels — email inbound, email outbound, LinkedIn, phone notes, and website visits — plus a one-time Daylite customer-relationship snapshot, into Google BigQuery as the canonical store. The unified table <code>[REDACTED-BQ-TABLE]</code> carries 35,014 rows on a sixteen-column schema clustered by channel, its content frozen at Q1-2025 as the historical chronicle. The live email corpus is larger and deliberately separate: a mailbox of roughly 280K messages in <code>WMX_Email_v2</code>, read only through a governed view (<code>email_messages_safe</code>) so that the live data is reached through one audited door rather than scattered raw access. Microsoft Graph landed a 357,565-row email backfill in April 2026. The LinkedIn layer, normalised to a canonical schema, carries 60,315 contacts, 59,469 companies, 68,886 messages and 257,591 employment associations. Website visits arrive through a web-analytics export; phone is imported phone notes rather than automated call ingestion, and the documentation is careful to say so rather than imply broader coverage. Live volumes should always be read from the dated snapshot at <code>docs/governance/observability/OPERATIONAL_STATE_CURRENT.md</code>, and the platform's own writing treats those numbers as pointers to a live surface, never as permanent facts baked into prose.</p>
+<p><strong>Layer 2 — cross-record intelligence (operational, and deepening).</strong> Identity is the spine of the whole platform, and it is where the most recent and most sophisticated engineering has gone. What began as a six-priority contact-resolution waterfall assigning a <code>canonical_contact_id</code> has been superseded by a surrogate-key <em>identity spine</em>: an opaque, permanent golden <code>person_id</code> that sits above every external identifier, with a crosswalk mapping that golden id to LinkedIn member URNs, emails, phones and domains, each stamped with its system, vintage, method and confidence. As recorded in <code>docs/specs/IDENTITY_ARCHITECTURE_SOT.md</code>, the golden registry now holds 144,387 persons; the crosswalk holds 319,471 active rows; a dated career spine (<code>person_role_band</code>) carries 242,412 employment bands, each a period during which a person held a role at a company, so the platform can answer <em>where was this person, when</em>. The design upholds a never-merge law — identities are retired reversibly through a merge log, never destroyed — so a mistaken link can always be undone, which is the property that makes an identity graph safe to build on. First-mint resolution runs a deterministic waterfall, then within-batch de-duplication, then a strictly-bounded language-model adjudication on name-and-company matches, whose 105 proposed links were written to a review table and operator-approved before any of them went active. On top of this substrate sit sixteen <code>WMX_Multi_Channel</code> analytical views (backed by twenty-two intelligence view definitions) that produce cross-channel timelines, engagement scores, response-pair detection, opportunity signals and re-engagement candidate queues — operator-readable intelligence computed once and read many times. Pipeline B, the narrative layer, has produced 1,413 contact-level narratives in <code>derived_intelligence</code>.</p>
+<p><strong>Layer 3 — strategic communication (operational for run campaigns; parts specified).</strong> The Campaign Engine is built and has sent live email waves through a governed send path. What is still specified rather than built is the <em>multi-user</em> layer — multiple senders, each with their own persona model — and the fully-autonomous dispatch loop (Pipeline D), which remains conceptual. The distinction is drawn precisely in the platform's own documentation, and drawing it precisely is itself a signal: the engine is real and proven; the autonomy on top of it is a filed intention, not a claim.</p>
+<p>The architecture is clean enough to read at this altitude and technical enough to evidence at any depth the reader cares to descend to. The platform's own technical brief carries the component-level decomposition — the ingestion scripts, the raw-to-canonical merge, the resolution runners, the view layer, the derived-intelligence outputs — for a reader who wants to see the machinery rather than the map.</p>
+<h2 id="4-engineering-quality-signals"><a class="toclink" href="#4-engineering-quality-signals">4. Engineering-quality signals</a></h2>
+<p>The concrete artefacts a reader can verify, each pointing at a file or a mechanism rather than an adjective:</p>
 <ul>
-<li>Ingest every channel into a unified BigQuery layer — no channel is second-class.</li>
-<li>Resolve identity across sources via a six-priority waterfall — the same person in email, LinkedIn, and phone is the same canonical record.</li>
-<li>Maintain a time-series chronicle of attribute changes — a contact at one firm who moves to another has both employment rows preserved; temporally-correct queries remain possible.</li>
-<li>Derive intelligence from the unified relationship picture, never from a single channel in isolation.</li>
+<li><strong>Fail-closed safety, everywhere it counts.</strong> A safety check that cannot execute halts the action; it may never log-and-continue. "I could not verify" is treated as "verification failed." Live send and spend paths call a grounding gate as their very first gate and halt an ungrounded session outright, before any irreversible step. The rule is written down, and the code enforces it.</li>
+<li><strong>Review equals send.</strong> The bytes reviewed are the bytes sent — one content signature computed over the whole send manifest, so the gallery a human approves is byte-identical to what leaves the building. This closed a real double-send class caught in production, not a hypothetical one; the fix was to make the manifest the unit of governance and sign it once.</li>
+<li><strong>The copy-truth gate.</strong> Before a follow-up sends, its recall time-claims — the "when we last spoke" language that makes outreach feel personal — are verified deterministically against the real last-contact record across email, reply and phone; a stale claim is refused at send time rather than shipped. Merged 2026-09-06 (<code>dc45fc4e</code>), with a documented refuse-point proof.</li>
+<li><strong>A self-describing estate.</strong> The Element Register holds 399 authored element definitions spanning scripts, references, specs, analytical views, tables, secret names and governance instruments, discovered against the live estate and cross-linked by more than two thousand wikilinks. Mechanism 11 wires this into a provenance graph — 517 nodes and 148 edges — regenerated daily, so the map of what exists is kept honest by a machine rather than by memory.</li>
+<li><strong>A post-synthesis validator on this very document.</strong> Mechanism 6 (<code>scripts/governance/validate_synthesis_outputs.py</code>) checks each synthesis for numeric currency, live-state citation and build-status discipline. It exists precisely so that a published document cannot quietly present a superseded number as current — the failure mode a recent accuracy audit found and this program was run to close.</li>
+<li><strong>Manifest-driven synthesis.</strong> The document you are reading is compiled from a curated manifest (<code>docs/governance/binder-manifest.yaml</code>) that decides, deliberately, what the platform's self-description is made of — registers and current truth in, superseded bodies out, live state as dated pointers. The curation is a governed act with its own principle, not an accident of whatever files happened to be lying around.</li>
+<li><strong>Service-account-first authentication.</strong> No production path depends on an operator's interactive login. Every runtime secret read and every cloud call uses a dedicated least-privilege service-account key; interactive login is break-glass only. That is the difference between a demo that works on one laptop and infrastructure that can run unattended.</li>
+<li><strong>Tests, lint and types as the final gate.</strong> The operating rule is explicit and repeated: the language model is never the final quality gate — tests, lint and types are. The discipline that produced the platform does not trust the tool that helped build it to certify the result.</li>
 </ul>
-<p>These commitments are implemented, protected by a daily validator, and tagged <code>foundation_protected: true</code> in configuration. That combination — commitment, implementation, and automated protection — is what architectural thinking looks like when it holds under sustained development pressure.</p>
-<hr />
-<h2 id="evidence-of-capability"><a class="toclink" href="#evidence-of-capability">Evidence of Capability.</a></h2>
-<p><em>What the build demonstrates, independent of what it produces.</em></p>
-<p>The platform is a relationship intelligence product. It is also a portfolio piece that demonstrates a specific pattern of capability — the combination of strategic clarity, engineering production discipline, and governance design that most organisations expect to find distributed across a team of three to five people.</p>
-<p><strong>Strategic clarity under pressure.</strong> The <code>FOUNDATION_THESIS.md</code> document was written specifically to prevent campaign engine work from reframing the platform as an outreach tool rather than an intelligence platform. The framing held: the campaign engine is built on top of the relationship intelligence base; it is not a replacement for it. Maintaining that architectural vision across months of incremental development, where each new workstream pulls attention toward what it does rather than what the system is, requires deliberate effort. It is evident in the documentation and verifiable in the commit history.</p>
-<p><strong>Engineering production discipline.</strong> The code running today is not prototype code. Pipeline A has a four-tier retry system, Batch API cost optimisation, dry-run safety defaults, three-layer validation and dedup at every BigQuery write, and a parity-testing harness running Single vs Batch5 mode against the same inputs. The contact resolution service has 55 dedicated unit tests covering all six priority levels and edge cases. Three Cloud Run services have been running since April 2026. The morning refresh job has been running at 07:00 every day since May 2026, executing 17 validation steps before the working day begins. This is operational infrastructure, not experimental code.</p>
-<p><strong>Governance design as architecture.</strong> Most engineers who build solo platforms accumulate technical debt and drift silently. The governance layer here was designed deliberately and encoded as operational tooling. Thirty-two standing instructions govern session behaviour. A reconciliation loop runs weekly across five axes. A decision queue holds every architectural choice with full rationale and downstream-impact documentation. An architecture claims validator runs automated checks against stated architectural claims. A pre-synthesis validation gate prevents expensive LLM pipeline runs when the input corpus is malformed. A post-synthesis output validator checks every generated document against structural rules. These are not bolt-on quality checks applied after the fact. They are the discipline of running a complex build solo without going off the rails.</p>
-<p>The single-operator constraint is stated honestly throughout. The platform is in single-operator validation phase, designed to scale. The company-agnostic placeholder pattern means every document re-brands at render time for a different organisation. The architecture was designed for team-wide deployment from the beginning.</p>
-<hr />
-<h2 id="the-architecture-in-three-layers"><a class="toclink" href="#the-architecture-in-three-layers">The Architecture in Three Layers.</a></h2>
-<p><em>Ingest. Derive. Act. In that order, with no shortcuts between them.</em></p>
-<p>The STRATEGIC_ARCHITECTURE document states two foundational design principles. First: raw communication data must be kept separate from derived intelligence. Second: intelligence must always be derived from the unified cross-channel picture, never from a single channel in isolation. Both principles are operationally enforced, not just stated.</p>
-<p><strong>Layer 1 — Raw communication intelligence.</strong></p>
-<p>Every communication ingested across five channels lands in an immutable record: narrative content, classification, intent signals, participants, timestamps, channel, and contextual metadata. Records are not overwritten. The pipeline writes; the views read; the analytical layer interprets.</p>
-<p>Pipeline A classifies 33,337 communications using a 13-section prompt against a 72-field flat output schema, across four LLM providers via a provider-agnostic abstraction layer. It applies a four-tier retry hierarchy — automatic same-mode retry at Tier 1, cross-mode escalation from Batch to Single at Tier 2, manual concurrent retry at Tier 3, manual per-channel retry at Tier 4 — and writes to <code>[REDACTED-BQ-TABLE]</code>, a unified channel table clustered by channel identifier, with identity resolution columns appended at the view layer.</p>
-<p><strong>Layer 2 — Derived relationship intelligence.</strong></p>
-<p>Pipeline B reads from 13 BigQuery analytical views and generates two types of derived narrative per contact: a recent synopsis and a relationship origin narrative. Approximately 1,413 narratives cover approximately 1,279 unique contacts. Each is an append-only write to <code>derived_intelligence</code> — older versions are retained, newer versions are surfaced by <code>v_enriched_record</code>. The intelligence compounds rather than being overwritten.</p>
-<p>Thirteen analytical views over <code>all_channels</code> provide the query surfaces: <code>v_re_engagement_candidates</code> (90-day gap filter, prior high engagement, multi-channel history), <code>v_engagement_scoring</code>, <code>v_response_pairs</code> (outbound-to-inbound pairing with response time), <code>v_opportunity_signals</code>, and eight further views covering domain activity, contact profiles, contact summaries, and the cross-channel timeline. These are the surfaces on which all downstream reasoning, briefing, and campaign work operates.</p>
-<p><strong>Layer 3 — Strategic communication generation.</strong></p>
-<p>Pipeline C reads from <code>v_re_engagement_candidates</code>, fetches enriched context from <code>v_contact_summary</code> and <code>v_enriched_record</code>, loads style and company-context TOML configuration, and produces structured drafts: message body, subject line, channel recommendation, personalisation hooks, call to action, tone applied, confidence score, rationale, and reviewer warnings. The campaign engine applies a codified judgement system (WMP Lens, with pharma rubric v1.2 in production and 25 skill cards) to prospect qualification and targeting across four BD modes.</p>
-<p>The stage decomposition across all three pipelines is shown below:</p>
-<pre><code class="language-mermaid">flowchart TD
-  %% Style definitions
-  classDef stage fill:#E0F2E9,stroke:#2E8B57,stroke-width:2px,color:#000
-  classDef script fill:#FFF,stroke:#666,stroke-width:1px,color:#000
-  classDef table fill:#F0F8FF,stroke:#4682B4,stroke-width:2px,color:#000
-  classDef view fill:#FFF5EE,stroke:#FF8C00,stroke-width:2px,color:#000
-  classDef prompt fill:#FAF0E6,stroke:#8B4513,stroke-width:1px,color:#000
-
-  subgraph pipeline_a_a_ingest[&quot;Ingest&quot;]
-    a_ingest_email_contact_ingest_py[&quot;email_contact_ingest.py&quot;]:::script
-    a_ingest_sheet_discovery_py[&quot;sheet_discovery.py&quot;]:::script
-    a_ingest_bigquery_sync_py[&quot;bigquery_sync.py&quot;]:::script
-    a_ingest_tbl_raw_email_contacts[(&quot;raw_email_contacts&quot;)]:::table
-    a_ingest_tbl_raw_email_messages[(&quot;raw_email_messages&quot;)]:::table
-  end
-  class pipeline_a_a_ingest stage
-
-  subgraph pipeline_a_a_pre_llm[&quot;Pre-LLM filters&quot;]
-    a_pre_llm_legal_boilerplate_filter_py[&quot;legal_boilerplate_filter.py&quot;]:::script
-    a_pre_llm_content_optimiser_py[&quot;content_optimiser.py&quot;]:::script
-    a_pre_llm_batch_assembler_py[&quot;batch_assembler.py&quot;]:::script
-  end
-  class pipeline_a_a_pre_llm stage
-
-  subgraph pipeline_a_a_llm[&quot;LLM classification&quot;]
-    a_llm_llm_api_tool_py[&quot;llm_api_tool.py&quot;]:::script
-    a_llm_run_parallel_parity_orchestration_py[&quot;run_parallel_parity_orchestration.py&quot;]:::script
-    a_llm_website_deterministic_classifier_py[&quot;website_deterministic_classifier.py&quot;]:::script
-  end
-  class pipeline_a_a_llm stage
-
-  subgraph pipeline_a_a_post_llm[&quot;Post-LLM enrichment + guardrails&quot;]
-    a_post_llm_email_automation_filter_py[&quot;email_automation_filter.py&quot;]:::script
-    a_post_llm_pipeline_tool_py[&quot;pipeline_tool.py&quot;]:::script
-  end
-  class pipeline_a_a_post_llm stage
-
-  subgraph pipeline_a_a_write[&quot;Sheets push + BQ load&quot;]
-    a_write_pipeline_tool_py[&quot;pipeline_tool.py&quot;]:::script
-    a_write_push_results_to_bigquery_py[&quot;push_results_to_bigquery.py&quot;]:::script
-    a_write_wmx_push_sheets_from_local_py[&quot;wmx_push_sheets_from_local.py&quot;]:::script
-    a_write_tbl_all_channels[(&quot;all_channels&quot;)]:::table
-  end
-  class pipeline_a_a_write stage
-
-  subgraph pipeline_a_a_retry[&quot;Tier 1-4 retry chain&quot;]
-    a_retry_wmx_retry_cleanup_py[&quot;wmx_retry_cleanup.py&quot;]:::script
-  end
-  class pipeline_a_a_retry stage
-
-  pipeline_a_a_ingest --&gt; pipeline_a_a_pre_llm
-  pipeline_a_a_pre_llm --&gt; pipeline_a_a_llm
-  pipeline_a_a_llm --&gt; pipeline_a_a_post_llm
-  pipeline_a_a_post_llm --&gt; pipeline_a_a_write
-  pipeline_a_a_write --&gt; pipeline_a_a_retry
-</code></pre>
-<pre><code class="language-mermaid">flowchart TD
-  %% Style definitions
-  classDef stage fill:#E0F2E9,stroke:#2E8B57,stroke-width:2px,color:#000
-  classDef script fill:#FFF,stroke:#666,stroke-width:1px,color:#000
-  classDef table fill:#F0F8FF,stroke:#4682B4,stroke-width:2px,color:#000
-  classDef view fill:#FFF5EE,stroke:#FF8C00,stroke-width:2px,color:#000
-  classDef prompt fill:#FAF0E6,stroke:#8B4513,stroke-width:1px,color:#000
-
-  subgraph pipeline_b_b_view_read[&quot;BQ view context fetch&quot;]
-    b_view_read_view_v_contact_profile[(&quot;v_contact_profile&quot;)]:::view
-    b_view_read_view_v_sequenced_timeline[(&quot;v_sequenced_timeline&quot;)]:::view
-    b_view_read_view_v_engagement_scoring[(&quot;v_engagement_scoring&quot;)]:::view
-    b_view_read_view_v_response_pairs[(&quot;v_response_pairs&quot;)]:::view
-  end
-  class pipeline_b_b_view_read stage
-
-  subgraph pipeline_b_b_prompt[&quot;Prompt assembly&quot;]
-    b_prompt_pipeline_b_narrative_py[&quot;pipeline_b_narrative.py&quot;]:::script
-    b_prompt_prompt_recent_synopsis_md([&quot;recent_synopsis.md&quot;]):::prompt
-    b_prompt_prompt_relationship_origin_md([&quot;relationship_origin.md&quot;]):::prompt
-  end
-  class pipeline_b_b_prompt stage
-
-  subgraph pipeline_b_b_llm[&quot;LLM narrative call&quot;]
-    b_llm_pipeline_b_narrative_py[&quot;pipeline_b_narrative.py&quot;]:::script
-  end
-  class pipeline_b_b_llm stage
-
-  subgraph pipeline_b_b_write[&quot;derived_intelligence write&quot;]
-    b_write_pipeline_b_narrative_py[&quot;pipeline_b_narrative.py&quot;]:::script
-    b_write_tbl_derived_intelligence[(&quot;derived_intelligence&quot;)]:::table
-  end
-  class pipeline_b_b_write stage
-
-  pipeline_b_b_view_read --&gt; pipeline_b_b_prompt
-  pipeline_b_b_prompt --&gt; pipeline_b_b_llm
-  pipeline_b_b_llm --&gt; pipeline_b_b_write
-</code></pre>
-<pre><code class="language-mermaid">flowchart TD
-  %% Style definitions
-  classDef stage fill:#E0F2E9,stroke:#2E8B57,stroke-width:2px,color:#000
-  classDef script fill:#FFF,stroke:#666,stroke-width:1px,color:#000
-  classDef table fill:#F0F8FF,stroke:#4682B4,stroke-width:2px,color:#000
-  classDef view fill:#FFF5EE,stroke:#FF8C00,stroke-width:2px,color:#000
-  classDef prompt fill:#FAF0E6,stroke:#8B4513,stroke-width:1px,color:#000
-
-  subgraph pipeline_c_c_candidates[&quot;Candidate selection&quot;]
-    c_candidates_pipeline_c_comms_py[&quot;pipeline_c_comms.py&quot;]:::script
-    c_candidates_view_v_re_engagement_candidates[(&quot;v_re_engagement_candidates&quot;)]:::view
-    c_candidates_view_v_contact_cooldown[(&quot;v_contact_cooldown&quot;)]:::view
-  end
-  class pipeline_c_c_candidates stage
-
-  subgraph pipeline_c_c_context[&quot;Enriched context fetch&quot;]
-    c_context_pipeline_c_comms_py[&quot;pipeline_c_comms.py&quot;]:::script
-    c_context_view_v_contact_summary[(&quot;v_contact_summary&quot;)]:::view
-    c_context_view_v_enriched_record[(&quot;v_enriched_record&quot;)]:::view
-  end
-  class pipeline_c_c_context stage
-
-  subgraph pipeline_c_c_prompt[&quot;Prompt assembly&quot;]
-    c_prompt_pipeline_c_comms_py[&quot;pipeline_c_comms.py&quot;]:::script
-    c_prompt_prompt_system_md([&quot;system.md&quot;]):::prompt
-    c_prompt_prompt_user_template_md([&quot;user_template.md&quot;]):::prompt
-    c_prompt_cfg_communication_styles_toml{&quot;communication_styles.toml&quot;}:::prompt
-    c_prompt_cfg_company_context_toml{&quot;company_context.toml&quot;}:::prompt
-  end
-  class pipeline_c_c_prompt stage
-
-  subgraph pipeline_c_c_llm[&quot;LLM draft call&quot;]
-    c_llm_pipeline_c_comms_py[&quot;pipeline_c_comms.py&quot;]:::script
-  end
-  class pipeline_c_c_llm stage
-
-  subgraph pipeline_c_c_write[&quot;derived_intelligence write&quot;]
-    c_write_pipeline_c_comms_py[&quot;pipeline_c_comms.py&quot;]:::script
-    c_write_tbl_derived_intelligence[(&quot;derived_intelligence&quot;)]:::table
-  end
-  class pipeline_c_c_write stage
-
-  pipeline_c_c_candidates --&gt; pipeline_c_c_context
-  pipeline_c_c_context --&gt; pipeline_c_c_prompt
-  pipeline_c_c_prompt --&gt; pipeline_c_c_llm
-  pipeline_c_c_llm --&gt; pipeline_c_c_write
-</code></pre>
-<p>What those three diagrams show, together: a pipeline suite with consistent stage discipline (ingest → process → write), shared infrastructure in the <code>derived_intelligence</code> output table, and clear separation between the raw channel data (Layer 1), the derived narratives (Layer 2), and the communication drafts (Layer 3). The architecture reads cleanly at this level; it also holds at the implementation level. That consistency between documented intent and running code is itself a signal worth noting.</p>
-<hr />
-<h2 id="engineering-quality-signals"><a class="toclink" href="#engineering-quality-signals">Engineering Quality Signals.</a></h2>
-<p><em>The artefacts that a sceptical technical reviewer can verify independently.</em></p>
-<p><strong>Test coverage where it counts.</strong> Fifty-five dedicated unit tests cover all six priority levels of the contact resolution waterfall, plus identity stitching edge cases. The resolution logic is the most consequential component in the platform: a misresolution propagates into every downstream narrative, every engagement score, and every Pipeline C draft. The test suite covers the critical path, not the easy path.</p>
-<p><strong>Three-layer validation at every write.</strong> Every BigQuery push from Pipeline A passes through three independent, unconditional validation layers: early warning (<code>_maybe_repair_channel_content</code> in <code>llm_api_tool.py</code>, catching LLM output array length mismatches immediately after the model returns); export validation (<code>validate_results_json_against_input</code> in <code>pipeline_tool.py</code>, cross-checking UIDs in results JSON against UIDs in the original input CSV); and push-time dedup (<code>_validate_exploded_records</code> plus <code>_dedupe_rows_by_unique_record_id</code> in <code>push_results_to_bigquery.py</code>). Two additional gap covers handle the alternative push paths. There is no opt-out. Every write is clean or it fails loudly.</p>
-<p><strong>Governance instrumentation as standard infrastructure.</strong> The reconciliation loop runs weekly across five axes — drift (spec vs code), duplication (similar code paths), omission (standard features missing), conflict (schema mismatches), inconsistency (doc-vs-doc disagreement) — using six bash checker scripts, with findings output to <code>docs/conversations/reconciliation/YYYY-MM-DD-reconciliation.md</code>. The first-run finding set was 167 items. The architecture claims validator checks 19+ specific architectural assertions against the live repository state on demand. The governance model validator reads the full governance corpus and reports coherence inconsistencies. The pre-synthesis validation gate blocks expensive LLM pipeline runs until the input corpus passes structural checks. These are not nice-to-have audit tools; they are the infrastructure that keeps a solo-operated complex build from accumulating silent drift.</p>
-<p><strong>Daily integrity loop.</strong> The morning refresh runs at 07:00 via launchd, executing 17 validation steps: schema drift detection, BigQuery table health, Cloud Run service health, Cloud Scheduler job status, LLM cost tracking, foundation-protected table expiry validation (defending <code>all_channels</code> and five sister tables against BigQuery's internal expiry sweeps), manifest staleness check, and governance alert dispatch via Mailgun. The platform validates itself every morning before any human touches it.</p>
-<p><strong>Standing instructions as operational specification.</strong> Thirty-two standing instructions govern session behaviour — mid-flight reporting, knowledge entry creation, time estimation, commit discipline, cross-session context management, document structure, Telegram notification protocol, and others. These are not policies. They are loaded into every CLI session via <code>CLAUDE.md</code> at initialisation. The difference between a policy and a standing instruction is that a standing instruction is tooling. Behaviour without tooling to enforce it is a wish.</p>
-<p><strong>Cost concentration, verified.</strong> The cost profile below shows where the platform's GCP spend sits — real billing data, not estimates:</p>
-<pre><code class="language-mermaid">flowchart LR
-  classDef root fill:#FFD700,stroke:#B8860B,stroke-width:3px,color:#000
-  classDef svc fill:#E0F2E9,stroke:#2E8B57,stroke-width:2px,color:#000
-  PLATFORM[&quot;Platform GCP cost&lt;br/&gt;£18.82 / 30d&quot;]:::root
-  svc_Cloud_Run[&quot;Cloud Run&lt;br/&gt;£13.51 (72%)&quot;]:::svc
-  PLATFORM --&gt; svc_Cloud_Run
-  svc_Gemini_API[&quot;Gemini API&lt;br/&gt;£2.73 (14%)&quot;]:::svc
-  PLATFORM --&gt; svc_Gemini_API
-  svc_Cloud_Scheduler[&quot;Cloud Scheduler&lt;br/&gt;£1.45 (8%)&quot;]:::svc
-  PLATFORM --&gt; svc_Cloud_Scheduler
-  svc_Secret_Manager[&quot;Secret Manager&lt;br/&gt;£0.67 (4%)&quot;]:::svc
-  PLATFORM --&gt; svc_Secret_Manager
-  svc_BigQuery[&quot;BigQuery&lt;br/&gt;£0.26 (1%)&quot;]:::svc
-  PLATFORM --&gt; svc_BigQuery
-</code></pre>
-<p>£18.82 per 30 days to run a platform with three Cloud Run services, 20 Cloud Scheduler jobs, a BigQuery warehouse with six datasets, and a daily governance loop. BigQuery at £0.26 is a consequence of disciplined query design — clustering, partitioning, and partition pruning applied from the first table definition. Cloud Run at 72% reflects where the always-on work lives (webhook receivers, Telegram bridge, MCP orchestrator). The cost concentration is exactly what you would expect from the architecture decisions made. These are not happy accidents.</p>
-<hr />
-<h2 id="the-strategic-thinking-pattern"><a class="toclink" href="#the-strategic-thinking-pattern">The Strategic Thinking Pattern.</a></h2>
-<p><em>How decisions accumulate into a platform that holds its shape.</em></p>
-<p>Complex solo builds fail in three documented ways: the architecture drifts as new requirements land; decisions get lost in conversation history and have to be re-derived; and the gap between what is built and what is documented widens until the documentation is useless. All three failure modes have designed defences here.</p>
-<p><strong>Architectural drift prevention.</strong> The FOUNDATION_THESIS was written in May 2026 specifically because campaign engine work was accumulating and threatened to reframe the platform's identity. The document names the four load-bearing commitments, the load-bearing components that implement them, and the protocol for treating any conflicting change as elevated-review drift rather than routine modification. When the campaign engine work (BD modes, Lens rubrics, ZoomInfo enrichment, campaign orchestration) was formalised into MODULE_REGISTRY entries in the subsequent two-month corpus rebuild, those modules were cross-referenced into the FOUNDATION_THESIS §3.5 governance constructs section — added to the framework, not substituted for the base. This is architectural continuity under development pressure, and it is verifiable in the document revision history.</p>
-<p><strong>Decision capture for portability.</strong> The decision queue holds 45+ open decisions and 15+ resolved ones, each filed with context, options considered, choice, rationale, and downstream impact. When a session needs to understand why the ZoomInfo integration was designed one way rather than another, or why BigQuery was designated as canonical system database rather than Daylite, the answer is in the queue — not in Dale Harper's memory. This matters across session boundaries. It will also matter across employment boundaries. Institutional knowledge designed for portability is unusual, and it has real value in an acquisition or handover context.</p>
-<p><strong>Documentation as build artefact.</strong> The cascade documentation system regenerates 88 source-of-truth capability documents from a curated manifest, produces five audience-targeted synthesis documents via LLM pipeline, and renders each into HTML, PDF, and a navigable site at <code>exports/cascade-site/current/</code>. The morning refresh includes a manifest staleness check as one of its 17 steps. When the cascade site falls out of date relative to the synthesis documents, the governance loop surfaces it. Documentation is not a separate workstream. It is a build artefact with the same governance cadence as code.</p>
-<p><strong>Strategic Narrative Digest.</strong> A mechanical compiler runs over 63 intent-capture documents filed across the period 2026-04-22 to 2026-07-04, producing a chronological digest of decisions, rationale, and rejected alternatives. This is not a summary of what was built. It is the reasoning arc — why the build took the shape it did, at each decision point. For a prospective employer or acquirer, this is unusually complete documentation of a strategic thinking pattern applied to a sustained technical problem. It is readable, it is searchable, and it is committed to the repository.</p>
-<p><strong>State tracking.</strong> The STATE_OF_PLAY document (349 lines, regenerated weekly) records what is running, what is blocked, what is in flight, and what the next actions are across each workstream. Knowledge entries (65 filed) capture the cross-cutting operational facts that do not belong in code or formal decisions — discovered quirks, resolved ambiguities, environmental constraints — and the seven most recent are loaded into every working session at initialisation. These are the mechanisms that allow a complex build to be picked up after a gap without archaeology.</p>
-<hr />
-<h2 id="the-autonomous-loop-architecture"><a class="toclink" href="#the-autonomous-loop-architecture">The Autonomous Loop Architecture.</a></h2>
-<p><em>What the platform is aiming at, and how far along the path it has come.</em></p>
-<p>The vision, stated in <code>FOUNDATION_THESIS.md</code> and elaborated in <code>WMX_ENGINE_VISION_AND_VOICE.md</code>, is a responsive autonomous loop: the platform provokes engagement, receives a response, and reciprocates with a calibrated next step — at the scale of thousands of contacts simultaneously, conditioned on each contact's full relationship history. That vision is not built yet. What is built is the foundation that makes it achievable, and the specification for the remaining path is detailed.</p>
-<p>Pipeline C v1 generates communication drafts for operator review. Nothing sends without explicit approval. That is the current state, stated honestly throughout the corpus.</p>
-<p>The path to autonomous sending is specified in detail. Pipeline C v2 is a four-stage architecture: Draft (LLM generates from enriched relationship context), Judge (separate LLM evaluates the draft against five criteria — voice authenticity, relationship fit, claim accuracy, no AI-tells, cooldown compliance — benchmarked against the sender's real correspondence corpus), Gate (programmatic threshold check on judge scores), and Dispatch (Mailgun or Microsoft Graph send-as-operator). The voice recipe for the primary sender was derived from 9,357 real emails spanning two eras of writing — pre-AI and 2025 — with a 14-term ban list, six-term cap list, Flesch target of 60–65, and body length constraint of 500–1,200 characters. These were empirically derived from frequency analysis of the real corpus, not guessed. The company intelligence enrichment pipeline (v3.4.1) is operational at approximately £0.14 per company via the Anthropic Batch API, with competitive landscape detection, sensitivity flags, and a four-dimension scoring system (fit, reachable, winnable, valuable) across 11 scoring blocks. The gate-6 ABM person selection process has run against a 2,022-contact cohort across 696 companies, with a cap of two people per company per discipline, ranked by a composite of functional alignment, seniority, reachability, rubric score, and title clarity.</p>
-<p>The campaign workflow below shows the full BD-engine operating picture — from the two entry modes (Trade Show and Industry Persona) through qualification, enrichment, and outreach — with explicit operator gate positions and honest roadmap annotations:</p>
-<pre><code class="language-mermaid">flowchart TD
-    %% Style definitions
-    classDef operator fill:#FFE5B4,stroke:#FF8C00,stroke-width:2px,color:#000
-    classDef auto fill:#E0F2E9,stroke:#2E8B57,stroke-width:2px,color:#000
-    classDef llm fill:#E6E6FA,stroke:#6A5ACD,stroke-width:2px,color:#000
-    classDef roadmap fill:#FFF0F5,stroke:#C71585,stroke-width:2px,stroke-dasharray: 5 5,color:#000
-    classDef shared fill:#F0F8FF,stroke:#4682B4,stroke-width:2px,color:#000
-
-    START([Operator wants to run a campaign]):::operator
-    START --&gt; MODE_CHOICE{Which entry pattern?}
-
-    %% Mode 1 — Trade Show Targeting
-    MODE_CHOICE --&gt;|Trade show| M1_1[1.1 Identify show + URL]:::operator
-    M1_1 --&gt; M1_2[1.2 Scrape exhibitor list]:::auto
-    M1_2 --&gt; M1_3[1.3 Domain enrichment via JSON-LD]:::auto
-    M1_3 --&gt; M1_4[1.4 Past-contact fuzzy match]:::auto
-    M1_4 --&gt; M1_5[1.5 LLM website-judgement per company]:::llm
-    class M1_5 roadmap
-    M1_5 --&gt; M1_6[1.6 Ranked hit list for show colleague]:::operator
-    class M1_6 roadmap
-    M1_6 --&gt; CONVERGE
-
-    %% Mode 2 — Industry Persona Targeting
-    MODE_CHOICE --&gt;|Industry persona| M2_1[2.1 Campaign brief]:::operator
-    M2_1 --&gt; M2_2[2.2 LLM title research]:::llm
-    M2_2 --&gt; M2_3[2.3 INCLUDE/Borderline/EXCLUDE proposal review]:::operator
-    M2_3 --&gt;|approve| M2_4[2.4 Duplicate Sales Nav Sheet]:::auto
-    M2_3 --&gt;|refine| M2_2
-    M2_4 --&gt; M2_5[2.5 populate_sheet_from_brief]:::auto
-    M2_5 --&gt; M2_6[2.6 Operator pastes fresh seed URL]:::operator
-    M2_6 --&gt; M2_7[2.7 Sheet composes Sales Nav URL]:::auto
-    M2_7 --&gt; M2_8[2.8 PB Search Export harvest]:::auto
-    M2_8 --&gt; M2_9[2.9 PB Bulk Profile enrichment]:::auto
-    M2_9 --&gt; M2_10[2.10 harvest_bulk_profile_results lands in BQ]:::auto
-    M2_10 --&gt; M2_11[2.11 LLM career-path + relevance judgement]:::llm
-    class M2_11 roadmap
-    M2_11 --&gt; CONVERGE
-
-    %% Convergence — shared infrastructure
-    CONVERGE{{Qualification + Enrichment + Outreach}}:::shared
-    CONVERGE --&gt; C1[3.1 Operator variance triage Step 8]:::operator
-    C1 --&gt; C2[3.2 BigQuery SQL stack + rank]:::auto
-    C2 --&gt; C3[3.3 ZoomInfo search-then-enrich verify]:::auto
-    C3 --&gt; C4[3.4 Multi-channel filter email+phone]:::auto
-    C4 --&gt; C5[3.5 Final cohort approval]:::operator
-    C5 --&gt; C6[3.6 Outreach orchestration Mode 4]:::auto
-    C6 --&gt; END([Personalised outreach lands])
-
-    %% Methodology disciplines applied across the flow
-    subgraph methodology [Methodology disciplines applied across the flow]
-        DISC1[Title-variant normalisation]
-        DISC2[Word-boundary EXCLUDE]
-        DISC3[Compound-form discipline]
-        DISC4[Eyeball-at-gates]
-        DISC5[Who/How/Why qualification]
-        DISC6[Defensive reset SHEET-DUPLICATION-TOGGLE-RESET-001]
-    end
-</code></pre>
-<p>Three things worth noting for a technical evaluator. First, the operator gate positions are explicit and deliberate — autonomy boundaries are architectural decisions in this system, not omissions. Second, roadmap nodes (dashed) are correctly distinguished from built nodes; the diagram is honest about what exists. Third, the convergence zone shows Mode 1 (Trade Show) and Mode 2 (Industry Persona) sharing the same qualification, enrichment, and outreach infrastructure — reuse by design, not by accident.</p>
-<hr />
-<h2 id="replicability"><a class="toclink" href="#replicability">Replicability.</a></h2>
-<p><em>Whether the approach can be transplanted, and what that means as a portfolio piece.</em></p>
-<p>The platform was built for WMP Creative's context. It was also built to be replicable — and the evidence of that intent is structural, not aspirational.</p>
-<p>Every documentation document uses Jinja-style <code>{{placeholder}}</code> variables for <code>WMP Creative</code>, <code>Dale Harper</code>, <code>Head of Business Development</code>, <code>WMP Creative</code>, and <code>business-to-business marketing services</code>. The cascade pipeline reads <code>config/branding.toml</code> and substitutes at render time to produce a branded document from a company-agnostic source. This is not a cosmetic feature. It encodes the decision that the platform's value is in its structure — the architecture, the governance, the pipelines, the analytical views — not in WMP Creative-specific content. The structure deploys elsewhere without being rebuilt.</p>
-<p>The Style Guide v1.2 (14 sections covering audience definition, numbers framing, operational maturity phrasing, value proposition framing, treatment of unbuilt capabilities, standalone-element-then-contextualised pattern, required content per capability, company-agnostic placeholders, forbidden patterns, document length, a 19-item pipeline application checklist, maintenance protocol, sister documents, and downstream synthesis rules) means the documentation layer produces consistent output across 88 capability documents without the author holding the full standard in working memory. A pipeline that consumes a style guide produces auditable, reproducible output. A pipeline that depends on an individual's taste produces output that degrades when that individual is unavailable.</p>
-<p>The standing instruction library (32 instructions) encodes lessons that took months to learn. They are not tied to a specific LLM provider. They are not tied to the WMP Creative context. Any operator running a similar platform with a similar AI-assisted development discipline could adopt the same instructions and get the same governance properties. The module registry two-axis status (intent and disk presence) prevents placeholder entries from being mistaken for delivered modules — a failure mode that emerges in any platform where architectural planning runs ahead of implementation. The four-layer cascade documentation system (source-of-truth corpus → audience synthesis → appendices with canonical maps → FAQ and integrated document) is a reusable documentation architecture for any complex platform where different audiences need calibrated views of the same underlying capability.</p>
-<p>For an acquirer: the platform's operating knowledge is not concentrated in Dale Harper's head. The decisions are filed with rationale. The architecture is documented with load-bearing commitments. The governance is encoded as tooling. The re-deployment path is clear.</p>
-<hr />
-<h2 id="trajectory"><a class="toclink" href="#trajectory">Trajectory.</a></h2>
-<p><em>What Dale Harper would build next, given runway.</em></p>
-<p>The outstanding product work register and decision queue give a clear view of filed intent. The most consequential items:</p>
-<p><strong>Pipeline C v2 live dispatch.</strong> The four-stage autonomous pipeline is fully specified; the voice recipe for the primary sender is locked; the company intelligence enrichment is operational. The remaining prerequisites are per-sender persona model calibration and a shadow calibration phase (running the Judge against known-good outputs before enabling autonomous dispatch). Both are near-term tasks, not multi-month architectural programmes. Once the autonomous loop closes, the platform's value proposition shifts from "produces relationship intelligence" to "acts on it." That shift is where the compounding mechanism activates.</p>
-<p><strong>Contact attributes and company domains population.</strong> Both tables have DDL; neither has rows. Populating them completes Architectural Commitment 3 (time-series chronicle of attribute changes), enabling temporally-correct queries across employment history and making the full identity resolution picture queryable. The <code>canonical_contact_id</code> format space mismatch between the Contact Hub (<code>li_&lt;hash&gt;</code> format) and the <code>all_channels</code> rows (mixed numeric / company format) also needs resolution — cross-table joins currently return zero rows, which means the cross-channel intelligence layer is not fully connected to the identity layer.</p>
-<p><strong>Outlook live ingestion scheduling.</strong> Approximately 357,000 historical email rows are in BigQuery from the April 2026 backfill. The scheduling layer is not wired — emails are not flowing automatically from the live Outlook account. This is a two-to-four-hour task once M365 admin consent is obtained.</p>
-<p><strong>Lead Forensics ingestion.</strong> Discovery is complete, credentials are verified, and a seed CSV spanning 2020 to 2026 is present. The ingestion pack has not been built. This closes the gap between "someone visited the website" and "a contact we know visited the website" — making web traffic a relationship intelligence signal rather than an analytics metric.</p>
-<p><strong>Pre-Genesis chronicle reconstruction.</strong> Substantial development predated the Genesis governance discipline (2026-04-22). The developmental narrative for that period exists to be recovered from ChatGPT exports, GitHub Copilot session logs, and pre-Genesis git history. For an acquirer or investor, this is intellectual property history with documented recovery scope.</p>
-<p><strong>Unified reporting dashboard.</strong> Looker Studio is available; it is gated on Daylite write-back being operational and the unified dashboard data being structured. Both are tractable engineering tasks, not architectural design problems.</p>
-<hr />
-<h2 id="operational-specified-conceptual"><a class="toclink" href="#operational-specified-conceptual">Operational. Specified. Conceptual.</a></h2>
-<p><em>A complete map of the build, held honestly.</em></p>
-<p><strong>Operational — running today:</strong></p>
-<p>LinkedIn campaign automation (20 schedulers across five accounts); LinkedIn data ingestion (PhantomBuster + LH2 webhook → BigQuery, approximately 56,000 contacts, approximately 10,000 companies, approximately 69,000 messages); email extraction (approximately 357,000 historical rows via Microsoft Graph API); GA Pipeline 1 and Pipeline 2 (816 daily event partitions, first Data API run April 2026); Dropbox folder inventory (173,471 rows); ZoomInfo Tier 2 contact-list enrichment (distillation engine operational, pharma cohort processed); Daylite REST ingest (1,500 records across 8 entities, zero errors); Pipeline A classification (33,337 records, 5 channels); Pipeline B narratives (1,413, approximately 1,279 contacts); Pipeline C v1 drafts (draft-only, operational); BigQuery warehouse (6 datasets, 13 analytical views, foundation-protected expiry validator active); Contact Hub identity registry (198,436 rows); Campaign Engine (4-mode BD engine framework, pharma rubric v1.2 in production); WMP Lens (codified judgement system with 25 skill cards); 3-tier search backend (CSE / Scrappa / Serper); MCP orchestrator (8 tools, 10-repo multi-repo access from chat-side); Telegram bridge; daily briefing system; cascade documentation system (binder + 5-audience synthesis + HTML/PDF/site renderers); governance loop (17-step morning refresh); element register (389 definitions); decision lifecycle (4-state: queue/resolved/deferred/superseded); reconciliation loop.</p>
-<p><strong>Specified — designed, not built:</strong></p>
-<p>Pipeline C v2 live dispatch (four-stage: Draft / Judge / Gate / Dispatch); entity activity log (architectural decision filed, schema design pending); Outlook live ingestion scheduling (code complete, not wired to scheduler); Daylite webhook receiver (code complete, Cloud Functions deployment pending); LinkedIn outbound wiring to Pipeline C; Daylite write-back (decision <code>BIGQUERY-AS-CANONICAL-SYSTEM-DB-001</code> filed); Lead Forensics ingestion pack; ZoomInfo API connector (Track B); per-sender persona models for Pipeline C v2; n8n orchestrator integration; Looker Studio dashboards; CodeSpaces migration (Phase 2 of development environment modernisation).</p>
-<p><strong>Conceptual — architectural intent, no design yet:</strong></p>
-<p>WMP Cognitive Engine (<code>docs/specs/WMP_COGNITIVE_ENGINE.md</code>); Expertise Capture and Persona Modelling (<code>docs/specs/EXPERTISE_CAPTURE_PERSONA_MODELLING.md</code>); Tradeshow Prospect Intelligence (<code>docs/specs/TRADESHOW_PROSPECT_INTELLIGENCE.md</code>); Market Intelligence Layer IL-4 (<code>docs/specs/MARKET_INTELLIGENCE_LAYER.md</code>); Pipeline I industry intelligence (persistent scanning, MODULE_REGISTRY #39); re-engagement arc as a standalone pipeline (vision articulated in <code>WMX_ENGINE_VISION_AND_VOICE.md</code> §2/§4/§7; not yet specified as a buildable spec).</p>
-<p>This map is held honestly throughout the governance corpus. The source-of-truth documents use a six-value status enum. The module registry carries a two-axis status. The outstanding product work register tracks what remains. Nothing unbuilt is phrased as built. That discipline is itself part of what this build demonstrates.</p>
-<hr />
-<h2 id="limitations-and-the-honest-reality"><a class="toclink" href="#limitations-and-the-honest-reality">Limitations and the Honest Reality.</a></h2>
-<p><em>The gaps a thorough technical review will find, stated in advance.</em></p>
-<p>The platform is in single-operator validation phase. Scale claims are designed-to-scale projections, not measured production performance. Several specific gaps warrant naming.</p>
-<p><strong>Pipeline C v2 is not built.</strong> Pipeline C v1 generates drafts for review; autonomous sending — with Judge, Gate, and Dispatch — is specified but not implemented. The graduation bar criteria are filed. The prerequisites are identified. The code does not yet exist. This is the most significant gap between current state and the autonomous loop vision.</p>
-<p><strong>contact_attributes and company_domains are empty.</strong> Both tables have DDL; neither has rows. The populate scripts did not run successfully after the April 2026 Contact Hub rebuild. Architectural Commitment 3 is incomplete at the table level. The FOUNDATION_THESIS documents this directly — the commitment remains valid as intent; the implementation is an unfinished task.</p>
-<p><strong>canonical_contact_id format mismatch.</strong> The Contact Hub registry uses the <code>li_&lt;hash&gt;</code> anchor format. The <code>all_channels</code> table carries <code>canonical_contact_id</code> in mixed <code>&lt;numeric&gt;</code> and <code>company:&lt;id&gt;</code> formats in the 15% of rows that are populated. Cross-table joins on this column return zero rows. Pipeline A annotation and Contact Hub identity stitching need to be aligned before the cross-channel intelligence layer produces meaningful joined results.</p>
-<p><strong>LinkedIn scraper schedulers paused.</strong> Twenty schedulers across five user accounts are in <code>PAUSED</code> state as of June 2026. One account encountered a behavioural-level LinkedIn block. The scraping infrastructure is operational; account health across the full set is not confirmed.</p>
-<p><strong>Pre-Genesis history not yet reconstructed.</strong> Substantial development predated the Genesis governance discipline of April 2026. The developmental narrative exists to be recovered; the recovery has not been run.</p>
-<p><strong>26 source-of-truth documents not yet placed semantically.</strong> The binder manifest includes 26 documents appended alphabetically rather than placed by logical position. The cascade's reading experience for those documents is functional but not yet fully optimised for coherent reading order. This is a known, tracked, near-term task.</p>
-<p><strong>One acceptance test failing.</strong> One test in <code>ACCEPTANCE_TESTS_CURRENT.json</code> is failing. Scope unknown. Does not block campaign machinery.</p>
-<p>These limitations are stated here because they are documented in the governance corpus. An auditor reading the morning refresh output, the FOUNDATION_THESIS, and the reconciliation findings would find them. Stating them in advance is not a sign of weakness. It is a sign that the governance discipline is working as designed.</p>
-<hr />
-<h2 id="futures"><a class="toclink" href="#futures">Futures.</a></h2>
-<p><strong>Anticipated evolution.</strong>
-The most significant near-term evolution is the progression from draft-only to live autonomous sending via Pipeline C v2. The voice recipe is locked, the enrichment pipeline is operational, and the judgement architecture is specified. The remaining prerequisites — persona model calibration per sender and shadow calibration phase — are tractable. Once the autonomous loop closes, the value proposition shifts from intelligence production to intelligence-driven action. Every send produces response data; response data feeds back into relationship narratives; the intelligence layer compounds with each cycle. That compounding is the mechanism the platform was built toward.</p>
-<p>The secondary evolution is team-wide deployment. Every architectural decision — company-agnostic placeholders, multi-operator schema assumptions, per-user scheduling infrastructure, per-sender persona model design — anticipates multiple operators. The path from single-operator to team-wide is incremental work, not a rebuild.</p>
-<p><strong>Extended scope.</strong>
-The platform's architecture is not specific to business-to-business marketing services. Multi-channel relationship intelligence applies anywhere a team manages ongoing relationships across multiple simultaneous communication surfaces. Professional services, recruitment, venture capital, government relations — any context where relationships generate signals across channels and those signals need to be unified, classified, and acted on. The company-agnostic build makes porting straightforward. The documented architecture makes it explainable without the builder present.</p>
-<p><strong>Already aimed.</strong>
-Filed in OUTSTANDING_PRODUCT_WORK and the decision queue: Lead Forensics ingestion; ZoomInfo API connector (Track B); Daylite write-back; Pipeline C v2 autonomous dispatch; per-sender persona models; Outlook live ingestion scheduling; CircleLoop phone ingestion; Codespaces migration; Looker Studio dashboards; unified reporting dashboard; contact_attributes and company_domains population; canonical_contact_id format alignment.</p>
-<p><strong>At full production.</strong>
-At team-wide deployment across WMP Creative's BD function, the platform processes communications across multiple operators' accounts simultaneously, maintains a shared relationship intelligence corpus, routes re-engagement opportunities to the relevant team member, and dispatches personalised outreach via the Pipeline C v2 autonomous loop — each communication conditioned on the full cross-channel history of that relationship. Volume scales. Intelligence compounds. The re-engagement arc vision in <code>WMX_ENGINE_VISION_AND_VOICE.md</code> — linking prior communications to live re-validation and routing into the outbound engine — becomes the operational pattern rather than the design aspiration.</p>
-<hr />
-<h2 id="sister-documents"><a class="toclink" href="#sister-documents">Sister Documents.</a></h2>
-<p><code>docs/FOUNDATION_THESIS.md</code> — the four load-bearing architectural commitments and the components that implement them
-<code>docs/OPERATIONAL_CONTEXT.md</code> — the BD workflow that the platform was built to address, including the documented breakdown
-<code>docs/STATE_OF_PLAY.md</code> — current operational status across all projects, regenerated weekly
-<code>AI_CONTEXT.md</code> (= <code>CLAUDE.md</code> symlink) — engineering standards, BigQuery schema, safety contracts, loaded at every session
-<code>docs/governance/SYSTEM_CAPABILITY_AUDIT.md</code> — inventory of all 88 capabilities with status, code location, and documentation gaps
-<code>docs/strategy/BD_ENGINE_OPERATIONAL_MODES.md</code> — the four BD engine modes and five non-negotiable architectural commitments
-<code>docs/strategy/STRATEGIC_ARCHITECTURE.md</code> — the two-layer knowledge model and the SQL vs LLM separation
-<code>docs/governance/REFRESH_PIPELINE_STYLE_GUIDE.md</code> — the documentation governance standard (v1.2, 14 sections)
-<code>docs/reference/MODULE_REGISTRY.md</code> — the canonical module catalogue with two-axis status (39 + 1 entries)
-<code>docs/strategy/STRATEGIC_CATALOGUE_v2.md</code> — the four-Wave product roadmap narrative
-<code>docs/governance/OUTSTANDING_PRODUCT_WORK.md</code> — the build queue with six-value status enum
-<code>docs/compiled/STRATEGIC_NARRATIVE_DIGEST.md</code> — the chronological decision trajectory across 63 intent captures</p>
-<hr />
-<h2 id="provenance"><a class="toclink" href="#provenance">Provenance.</a></h2>
-<p><strong>Date last verified:</strong> 2026-07-06
-<strong>Source corpus:</strong> 88 v1.2 source-of-truth capability documents assembled at 2026-07-06T13:41:52 UTC from <code>docs/source-of-truth/</code>; platform vision and strategy documents (<code>FOUNDATION_THESIS.md</code>, <code>OPERATIONAL_CONTEXT.md</code>, <code>BD_ENGINE_OPERATIONAL_MODES.md</code>, <code>STRATEGIC_ARCHITECTURE.md</code>); Strategic Narrative Digest (63 intent captures, 2026-04-22 → 2026-07-04); canonical maps (<code>PIPELINE_ARCHITECTURE_MAP_CURRENT.md</code>, <code>COST_MAP_CURRENT.md</code>, <code>CAMPAIGN_ENGINE_WORKFLOW_MAP.md</code>)
-<strong>Audience track:</strong> D — Future Employer / Buyer
-<strong>Status discipline:</strong> built-status claims grounded in corpus; vision content framed as vision; unbuilt material explicitly labelled Specified or Conceptual throughout; no unbuilt capability phrased as operational
-<strong>Placeholder version:</strong> all branding uses <code>WMP Creative</code>, <code>Dale Harper</code>, <code>Head of Business Development</code>, <code>WMP Creative</code>, <code>business-to-business marketing services</code>; the pipeline produces a branded counterpart via <code>config/branding.toml</code> substitution at render time</p>
+<p>The codebase behind these runs to roughly 364 files and 188k lines. The number is not the point; the point is that a build of that size stays coherent — that a reader can still trace any claim to a file — because the discipline above holds it together rather than letting it sprawl.</p>
+<h2 id="5-the-strategic-thinking-pattern"><a class="toclink" href="#5-the-strategic-thinking-pattern">5. The strategic-thinking pattern</a></h2>
+<p>The more telling signal for a future employer is not any single feature but <em>how the build stays on the rails</em> — how a complex system run by one person avoids the drift that usually swallows solo projects a few months in.</p>
+<p>Decisions get <strong>filed, not remembered.</strong> Every architectural choice becomes a decision file with a lifecycle — open, resolved, deferred, superseded — so the reasoning behind a choice survives the moment it was made and can be revisited when circumstances change. The live queue is a governed surface, not a scratchpad; the operational snapshot at <code>OPERATIONAL_STATE_CURRENT.md</code> (generated 2026-09-08) records 199 decision files, 195 of them open, each visible and aging in the open where it can be triaged rather than quietly forgotten. A deferred decision is deferred on the record, with a reason; a superseded one keeps its tombstone. This is institutional memory built for a team of one, and it is exactly the memory a team of many would need to inherit the work.</p>
+<p>Risk gets <strong>surfaced, not buried.</strong> A reconciliation loop and a daily governance cadence regenerate the estate's maps, registers and reality-diff, and compare the platform's self-description against its live state. The instructive episode here is a failure, not a success: in late August the cadence itself silently wedged for roughly ten days — a green light over a stopped clock, the most dangerous kind of failure because nothing looks wrong. Development carried on heavily the whole time; the register simply stopped refreshing while still reading healthy. The platform's instrumentation is what caught it, the failure was root-caused to an un-timed-out network call inside a subprocess, and it was closed with a scheduler guard and a regression test. The lesson a reader should take is not that a scheduler broke — schedulers break — but that the operator had built a system that notices when its own truth goes stale, and treated that noticing as the priority it deserved.</p>
+<p>State gets <strong>tracked, not re-derived.</strong> <code>docs/STATE_OF_PLAY.md</code> is the single point-in-time snapshot every session reads first, so no conversation rediscovers current state from scratch or re-opens a resolved issue. Knowledge accumulates as durable entries rather than evaporating between sessions. This very synthesis exists because that discipline was turned on the platform's own accuracy: an audit measured how faithfully the platform described itself, found the published description had fallen a build behind the reality, filed corrective decisions against the gap, fixed each at source rather than hand-patching the output, and only then regenerated the self-description on the corrected foundation. The loop worked exactly as designed — which is the whole point of designing it.</p>
+<p>That is the pattern worth hiring or backing: a builder who treats their own certainty as the thing most in need of checking, and who has built — and used — the machinery to check it. Confidence disciplined by instrumentation is rarer and more valuable than confidence alone.</p>
+<p>There is a second-order signal in how the platform handles disagreement between its own documents. Rather than silently picking a winner, it names a canonical home for each fact and treats any other copy as derived or historical — one number, one owner, everything else a pointer. When the register and a narrative doc diverge, the register wins by rule, and the divergence is recorded rather than papered over. This is unglamorous work, and it is exactly the work that lets a large body of documentation stay trustworthy as it grows past the point any one person can hold in their head. A reader evaluating whether this operator could run a system larger than a single person's attention span has the answer in that habit: the system is built so that truth has a single address and drift has a name.</p>
+<h2 id="6-the-autonomous-loop-architecture"><a class="toclink" href="#6-the-autonomous-loop-architecture">6. The autonomous-loop architecture</a></h2>
+<p>What the operator is aiming at next is legible from what is already filed, which is itself a quality signal — the future is written down as specification, not floated as ambition.</p>
+<p>The near horizon is Pipeline C version 2 — the communication-generation runner specified in <code>docs/specs/PIPELINE_C_V2_EMAIL_RUNNER_INTENTION.md</code>, driven by a locked operator-voice persona modelled from a real evidence base of the operator's own writing, and a dual-channel dispatch model. Beyond it sits the fully-autonomous outbound loop (Pipeline D): a judge that scores a draft, a gate that decides whether it may send, a dispatcher that sends it, and a feedback loop that learns from the response — the whole thing running with a human at the controls rather than in every keystroke.</p>
+<p>The return on that loop is compounding rather than linear, and the operator's own framing makes the case precisely. Each properly-closed interaction feeds the next: the cross-channel record deepens, the persona model sharpens against real replies, and the confidence engine that decides <em>whether to speak at all</em> gets better at knowing when it actually has something worth saying. The value is emulation at human scale — doing at volume the considered, specific, evidence-led outreach that a senior practitioner does one relationship at a time, without ever tipping into the generic template that gets deleted on sight. And that ambition is disciplined by the same descriptive-before-prescriptive commitment that governs the rest of the build: the loop only ever speaks from what the record actually supports, and the copy-truth gate is the proof that this is enforced and not merely intended. A future employer should read the autonomous loop not as the interesting part in isolation but as the natural endpoint of a platform that was built, from the first table, to earn the right to speak.</p>
+<h2 id="7-replicability-the-platform-as-portfolio-piece"><a class="toclink" href="#7-replicability-the-platform-as-portfolio-piece">7. Replicability — the platform as portfolio piece</a></h2>
+<p>A capability demonstration is worth more if it transfers to a new context, and this one is built to.</p>
+<p>The whole documentation and generation corpus is written <strong>company-agnostic.</strong> Real identity lives in two small configuration files — <code>config/branding.toml</code> and <code>config/identity.toml</code> — and is substituted at render time. Re-pointing the platform's self-description, its cascade tiers and its outreach voice at a different company is a configuration change, not a rewrite; the same synthesis produces a branded and a white-label render for free. Hard-coding a company, campaign or environment value as a literal anywhere in code, SQL or a prompt is a governed violation, caught by its own standing instruction. The discipline of separating identity from logic is the discipline that makes the asset portable rather than bespoke.</p>
+<p>The governance transfers because it is <strong>codified, not tacit.</strong> The standing-instruction library, the decision-file lifecycle, the grounding contract, the golden-path replay law — these are portable operating instruments, not habits that live only in one person's head and leave when they do. An organisation adopting this approach inherits the discipline along with the code, which is the harder half to reproduce.</p>
+<p>And the build itself is <strong>audit-driven,</strong> which is what makes it trustworthy to inherit. The platform periodically measures its own claims against reality, publishes the gap honestly, and closes it. A portfolio piece that can show its own error bars — and the machinery that finds them — is a stronger signal of engineering maturity than one that only shows its highlights, because it tells the reader the highlights are real.</p>
+<p>For a buyer, the implication is concrete. This is not a bespoke tool welded to one agency's quirks. It is a reusable pattern for holding business relationships as intelligence, with the governance to run it safely, that could be stood up in another operator's context with known, bounded effort. The value of the asset is the pattern and the discipline as much as the code — and both were designed from the outset to move.</p>
+<h2 id="8-trajectory"><a class="toclink" href="#8-trajectory">8. Trajectory</a></h2>
+<p>Given runway, the filed direction is clear and specific, and each move has a home in the record.</p>
+<ul>
+<li><strong>Complete the identity spine.</strong> The golden registry and crosswalk are minted; the next move is the full-corpus resolve-and-mint pass, currently dry-run and deliberately held for an operator sample-audit before it is allowed to write — followed by an active solver for the sidelined name-only and keyless candidates. The spine is being finished the way it was built: report first, halt for eyeball, then commit.</li>
+<li><strong>Wire the live record.</strong> The frozen Q1-2025 chronicle and the live mailbox of roughly 280K messages are not yet unified; closing that seam is the load-bearing next step for the ingestion layer, and it is named as such rather than glossed over.</li>
+<li><strong>Operationalise generation.</strong> Pipeline C version 2 moves narrative-and-draft generation from working scaffolding to a governed runner; the autonomous loop follows once the copy-truth and refuse-point machinery has proven itself at scale — which, on the campaign side, it already has, across live PR and pharma waves.</li>
+<li><strong>Broaden the engine.</strong> New campaigns are kit edits over one engine, never engine forks — the pattern is filed and lint-checked — so additional verticals extend the build rather than fragmenting it into a fleet of divergent copies.</li>
+</ul>
+<p>What is queued is visible in the decision queue and the strategic catalogue (<code>docs/strategy/STRATEGIC-CATALOGUE-v2.md</code>); what is deferred is deferred on the record. The trajectory is that of someone who has already shipped the hard parts and knows precisely which seams remain, in what order, and why.</p>
+<h2 id="9-what-is-operational-specified-and-conceptual"><a class="toclink" href="#9-what-is-operational-specified-and-conceptual">9. What is operational, specified, and conceptual</a></h2>
+<p>An explicit map, because honesty about status is itself the quality signal a future employer should weigh most heavily.</p>
+<ul>
+<li><strong>Operational (built and live):</strong> five-channel ingestion into BigQuery; the normalised LinkedIn layer; the identity spine (golden registry, crosswalk, career-band spine, and the as-of attribution gate wired to its first consumer); the sixteen-view analytical layer; Pipeline B narratives (1,413); and the Campaign Engine with its live send path — PR and pharma email waves sent through the golden-path replay spine with manifest single-signature governance, the copy-truth gate, ledger-based idempotency proven by zero-duplicate re-runs, and a reply-triage loop feeding a cross-campaign correspondence view. The observability, provenance and governance instruments are live and regenerate daily.</li>
+<li><strong>Specified (designed, committed, not yet built):</strong> the live-record seam that unifies the frozen chronicle with the live mailbox; Pipeline C version 2 as a governed generation runner; the multi-user sender layer with per-user persona models; the widened identity solver for the sidelined tail.</li>
+<li><strong>Conceptual (visionary, no concrete build plan yet):</strong> the fully-autonomous dispatch loop (Pipeline D); the market-intelligence and cognitive-engine layers filed as forward specifications.</li>
+</ul>
+<p>No unbuilt component is described anywhere in this document as built. Where a source document and the register disagree on status, the register and the dated live snapshot win — a rule the platform applies to its own writing.</p>
+<h2 id="10-limitations-and-the-honest-reality"><a class="toclink" href="#10-limitations-and-the-honest-reality">10. Limitations and the honest reality</a></h2>
+<p>The platform is in a <strong>single-operator validation phase.</strong> One person builds, runs and governs it; multi-user permissioning, per-user audit and per-user voice variants are specified, not live. That is a real limitation, and it is also the context in which the discipline described above is most impressive: it is one thing for a team to enforce fail-closed gates and audit trails, and another for a single operator to hold themselves to them when no one else is watching.</p>
+<p>Three specific gaps are worth stating plainly, because the platform states them to itself rather than waiting to be caught:</p>
+<ul>
+<li><strong>The chronicle is frozen.</strong> <code>all_channels</code> is content-frozen at Q1-2025; the live mailbox is separate and only partly wired in. Unifying them is filed as the next ingestion move, not quietly assumed done.</li>
+<li><strong>Two chronicle tables are empty.</strong> The per-contact attribute-history and company-domain-history tables carry no rows yet; the employment-timeline half of the time-series commitment is realised through the career-band spine, but the attribute half is outstanding and acknowledged.</li>
+<li><strong>Generation is not yet automated at scale.</strong> Pipeline B and C produce real output but are not full-cohort generation infrastructure, and the operational-rollout cost projection is not yet complete — a caveat the documentation carries so a reader does not infer that cost is a solved problem.</li>
+</ul>
+<p>That the operator can enumerate these without prompting — and has instrumented the platform to keep the list current rather than letting it drift into flattering vagueness — is the point. A candidate or an asset that knows exactly what is not yet there is a safer bet than one that claims everything is finished, because the first tells you the truth about the second.</p>
+<h2 id="11-futures-synthesis-level"><a class="toclink" href="#11-futures-synthesis-level">11. Futures (synthesis-level)</a></h2>
+<ul>
+<li><strong>Anticipated evolution:</strong> the frozen chronicle and live mailbox unified into one queryable record; the identity spine's full-corpus mint completed and its solver closing the sidelined tail; the attribute-history tables populated so the time-series commitment is whole.</li>
+<li><strong>Extended scope:</strong> Pipeline C version 2 live as a governed generation runner; the locked persona model driving voice across every campaign; the confidence engine's scrape-worthiness pre-score built, so expensive enrichment is spent only where a cheap gate says it will pay back — cost discipline applied to intelligence-gathering itself.</li>
+<li><strong>Already aimed:</strong> the campaign engine broadened across verticals by kit edits rather than forks; the reply-triage and correspondence surfaces carrying the second- and third-touch regimes end to end, so a relationship is followed through rather than dropped after one send.</li>
+<li><strong>At full production:</strong> the autonomous outbound loop running with a human at the controls — judge, gate, dispatch, feedback — doing considered, evidence-led outreach at a volume no single practitioner could sustain, and never speaking beyond what the record supports.</li>
+</ul>
+<p>Each of these is anchored to filed strategic intent rather than aspiration; each has a home in the decision queue or the strategic catalogue, where a reader can check the specification against the claim.</p>
+<h2 id="12-sister-documents"><a class="toclink" href="#12-sister-documents">12. Sister documents</a></h2>
+<ul>
+<li><code>CLAUDE.md</code> (<code>AI_CONTEXT.md</code>) — the persistent engineering-standard and operating-context contract every session reads first.</li>
+<li><code>docs/STATE_OF_PLAY.md</code> — the current point-in-time operational snapshot.</li>
+<li><code>docs/reference/MODULE_REGISTRY.md</code> — the module inventory across the workspace.</li>
+<li><code>docs/OPERATIONAL_CONTEXT.md</code> — the platform's operational framing and provenance.</li>
+<li><code>docs/FOUNDATION_THESIS.md</code> — the load-bearing statement of platform intent (the four commitments).</li>
+<li><code>docs/SYSTEM_REGISTER.md</code> — the canonical estate inventory, with working / broken / legacy verdicts and evidence.</li>
+<li><code>docs/specs/IDENTITY_ARCHITECTURE_SOT.md</code> — the identity-spine source of truth.</li>
+<li><code>docs/governance/observability/OPERATIONAL_STATE_CURRENT.md</code> — the dated live-state snapshot (read live volumes from here).</li>
+<li><code>docs/strategy/STRATEGIC-CATALOGUE-v2.md</code> — the queued and deferred forward work.</li>
+</ul>
+<h2 id="13-provenance"><a class="toclink" href="#13-provenance">13. Provenance</a></h2>
+<p><strong>Date last verified:</strong> 8 September 2026. <strong>Source corpus:</strong> <code>docs/compiled/MASTER_COMPILED.md</code>, assembled from the curated binder manifest (<code>docs/governance/binder-manifest.yaml</code>, 52 documents). <strong>Live volumes:</strong> cited from <code>docs/governance/observability/OPERATIONAL_STATE_CURRENT.md</code> (generated 2026-09-08) and never restated as permanent facts. <strong>Audience track:</strong> Future Employer / Buyer. <strong>Validation:</strong> Mechanism 6 (<code>scripts/governance/validate_synthesis_outputs.py</code>) — numeric currency, live-state citation, and build-status discipline. <strong>Status:</strong> draft synthesis, regenerated on the corrected manifest; identity-neutral placeholder version, branded counterpart produced by mechanical substitution. Every figure in this document either traces to the source corpus or is cited from the dated live-state snapshot; nothing here is asserted from memory.</p>
 </main>
-<nav class="page-nav"><a class="nav-link prev" href="index.html"><span class="label">← Back</span><span class="target">Audience overview</span></a><a class="nav-link next" href="appendix.html"><span class="label">Next →</span><span class="target">Appendix</span></a></nav>
-<footer class="doc-footer"><p><strong>WMP Creative</strong> Communication Intelligence Platform — cascade output binder.</p><p>Site generated 2026-07-06 16:36 UTC by <code>scripts/synthesis/render_cascade_site.py</code>. Cost: £0 (Claude Max subscription).</p><p>Source markdown: <code>docs/syntheses/2026-07-06/future-employer-buyer-synthesis-branded.md</code></p><p class="footer-strap">Operator: Dale Harper — Head of Business Development.</p></footer><script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-<script>mermaid.initialize({startOnLoad:true, theme:"default", flowchart:{curve:"basis"}});
-document.querySelectorAll('pre code.language-mermaid, pre code.mermaid').forEach(function(el){var div=document.createElement('div');div.className='mermaid';div.textContent=el.textContent;el.parentNode.parentNode.replaceChild(div,el.parentNode);});if(window.mermaid){mermaid.run();}</script></div>
+<nav class="page-nav"><a class="nav-link prev" href="index.html"><span class="label">← Back</span><span class="target">Audience overview</span></a><a class="nav-link next" href="../index.html"><span class="label">Back to →</span><span class="target">Cascade overview</span></a></nav>
+<footer class="doc-footer"><p><strong>WMP Creative</strong> Communication Intelligence Platform — cascade output binder.</p><p>Site generated 2026-09-08 12:10 UTC by <code>scripts/synthesis/render_cascade_site.py</code>. Cost: £0 (Claude Max subscription).</p><p>Source markdown: <code>docs/syntheses/2026-09-08/future-employer-buyer-synthesis-branded.md</code></p><p class="footer-strap">Operator: Dale Harper — Head of Business Development.</p></footer></div>
 </body>
 </html>

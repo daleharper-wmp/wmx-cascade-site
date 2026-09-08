@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision-Fulfilment Ledger — WMP Creative</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; line-height: 1.55; margin: 0; padding: 0; color: #1f2937; background: #f9fafb; }
+.container { max-width: 980px; margin: 0 auto; padding: 24px 20px 60px; }
+header.site-header { background: white; border-bottom: 1px solid #e5e7eb; padding: 18px 0; margin-bottom: 28px; }
+.brand-name { font-size: 1.05em; font-weight: 700; color: #111827; display: block; }
+.brand-sub  { font-size: 0.82em; color: #6b7280; }
+h1 { margin: 8px 0 4px; font-size: 1.85em; }
+h2 { margin: 32px 0 10px; font-size: 1.3em; color: #111827; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }
+ul { list-style: none; padding: 0; margin: 8px 0; }
+li { padding: 8px 0; border-bottom: 1px solid #f1f5f9; }
+li:last-child { border-bottom: none; }
+a { color: #2563eb; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.meta { color: #6b7280; font-size: 0.85em; }
+.section-card {
+  background: white; border: 1px solid #e5e7eb; border-radius: 8px;
+  padding: 18px 22px; margin-bottom: 14px;
+}
+.section-card .cta { color: #2563eb; font-weight: 600; font-size: 0.9em; }
+.section-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px; margin: 16px 0;
+}
+.crumbs { font-size: 0.85em; color: #6b7280; margin-bottom: 16px; }
+.crumbs a { color: #6b7280; }
+.footer { color: #6b7280; font-size: 0.85em; margin-top: 36px; }
+</style>
+</head>
+<body>
+<div class="container">
+<header class="site-header"><span class="brand-name">WMP Creative</span><span class="brand-sub">Communication Intelligence Platform — Governance surface</span></header>
+<div class="crumbs"><a href="../../index.html">Cascade landing</a> &nbsp;›&nbsp; <a href="../index.html">Governance</a> &nbsp;›&nbsp; <a href="index.html">Key documents</a> &nbsp;›&nbsp; <a href="#">Vision-Fulfilment Ledger</a></div>
+<h1>Vision-Fulfilment Ledger</h1>
+<p><strong>What this is:</strong> A ledger mapping the platform's <em>stated intent</em> — the commitments in <code>docs/FOUNDATION_THESIS.md</code> (FT), <code>docs/strategy/WMX_ENGINE_VISION_AND_VOICE.md</code> (VV), and the June-2026 coherence-review pack (PACK) — to what the platform has <em>actually built</em>, each row classed FULFILLED / EXCEEDED / IN PROGRESS / OPEN with evidence.</p>
+<p><strong>Where it sits:</strong> A published cascade artifact alongside the six tiers. Sourced from the 2026-09-08 cascade accuracy audit (<code>docs/audit/2026-09-08-cascade-accuracy/REPORT.md</code>, Additional Output 1) and refreshed against the live <code>docs/SYSTEM_REGISTER.md</code> and the dated live-state snapshot <code>docs/governance/observability/OPERATIONAL_STATE_CURRENT.md</code>.</p>
+<p><strong>Problem it solves:</strong> A self-description can drift into either over-claim (calling intent "done") or under-claim (forgetting what was built beyond the plan). The ledger holds both honest at once: it names the original commitments, marks the ones the build has exceeded, and keeps the still-open gaps visible rather than quietly dropped.</p>
+<p><strong>Value claim:</strong> The platform has built <em>more</em> than its founding vision named — an identity spine, a governance stack, a live send engine the vision never specified — while keeping two original foundational commitments openly marked as partial. That is the shape of an honest build.</p>
+<hr />
+<h2>The ledger</h2>
+<table>
+<thead>
+<tr>
+<th>Intent (source)</th>
+<th>Current build</th>
+<th>Class</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C1</strong> — ingest every channel into one unified BigQuery layer (FT §2)</td>
+<td><code>all_channels</code> is unified but content-frozen at Q1-2025 (35,014 rows); the live mailbox of roughly 280K messages (<code>WMX_Email_v2</code>) is separate and only partly wired in; automated phone (CircleLoop) is unbuilt</td>
+<td><strong>IN PROGRESS</strong></td>
+<td>SYSTEM_REGISTER; <code>email_messages_safe</code> view</td>
+</tr>
+<tr>
+<td><strong>C2</strong> — deterministic 6-priority identity waterfall (FT §2)</td>
+<td>The waterfall is operational and has been <em>superseded</em> by a surrogate-key identity spine: an opaque golden <code>person_id</code> above all external IDs, a 319,471-row crosswalk, a 242,412-band career timeline, URN decode, and LLM-adjudicated first-mint linking under a never-merge law</td>
+<td><strong>EXCEEDED</strong></td>
+<td><code>docs/specs/IDENTITY_ARCHITECTURE_SOT.md</code>; SYSTEM_REGISTER</td>
+</tr>
+<tr>
+<td><strong>C3</strong> — time-series chronicle of attribute changes (FT §2/§3)</td>
+<td><code>person_role_band</code> (242,412 bands) realises the employment-timeline half; the per-contact attribute-history and company-domain tables are still empty</td>
+<td><strong>IN PROGRESS</strong> (partly exceeded)</td>
+<td>FT §3; identity SOT</td>
+</tr>
+<tr>
+<td><strong>C4</strong> — derive intelligence from the cross-channel picture (FT §2)</td>
+<td>Pipeline B narratives (<code>derived_intelligence</code>, 1,413) plus Pipeline C v1 drafts operational</td>
+<td><strong>FULFILLED</strong></td>
+<td>SYSTEM_REGISTER</td>
+</tr>
+<tr>
+<td>Descriptive-before-prescriptive; the campaign engine reads <em>from</em> the platform (FT §1)</td>
+<td>Held as a protected commitment; the engine is a downstream consumer of the record</td>
+<td><strong>FULFILLED</strong></td>
+<td>FT §1/§5</td>
+</tr>
+<tr>
+<td>Insight-confidence engine: gather → grade → decide-to-speak → translate → fallback, input-agnostic (VV §1-2)</td>
+<td>Built as a cascade of widening-cost gates; input-agnostic proven</td>
+<td><strong>FULFILLED</strong></td>
+<td>Campaign Engine overview; VV §7</td>
+</tr>
+<tr>
+<td>Scrape economics: cheap gates before expensive scrapes; scrape-worthiness pre-score (VV §6)</td>
+<td>Cost-tiering built; the scrape-worthiness pre-score remains outstanding</td>
+<td><strong>IN PROGRESS</strong></td>
+<td>VV §7</td>
+</tr>
+<tr>
+<td>Voice: infer-by-default, reference-when-more-human, T0–T3 tiering (VV §3-4)</td>
+<td>Tier logic plus PR variant composer (approaches A–D, founder rule, cited-creds hard stop) built</td>
+<td><strong>FULFILLED</strong></td>
+<td>send pipeline; VV §4</td>
+</tr>
+<tr>
+<td>2nd/3rd-touch and known-contact regimes (VV §2/§7)</td>
+<td>Follow-up compose/send engine plus a send-time copy-truth gate, proven on a live PR email-2 wave (957 sent)</td>
+<td><strong>EXCEEDED</strong> — added send-time verification of recall time-claims</td>
+<td>SYSTEM_REGISTER; deposits</td>
+</tr>
+<tr>
+<td>PACK-1 — channels mislabelled in canon</td>
+<td>Corrected five-channel taxonomy with per-slice provenance in the register</td>
+<td><strong>FULFILLED</strong></td>
+<td>SYSTEM_REGISTER</td>
+</tr>
+<tr>
+<td>PACK-2 — IP allowlist inert in production</td>
+<td>Not resolved in current scope</td>
+<td><strong>OPEN</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>PACK-3 — narrative docs stale, no owner</td>
+<td>Pack J (2026-09-08) marked <code>SYSTEM_ARCHITECTURE_VISUAL</code> historical, filed a diagram-provenance standing instruction, and corrected the stale figures in <code>SYSTEM_ARCHITECTURE</code>; a single-source diagram rule now owns them</td>
+<td><strong>IN PROGRESS → largely closed</strong></td>
+<td>Pack J commit <code>b9c0e3bf</code></td>
+</tr>
+<tr>
+<td>PACK-4 — element register built but never wired</td>
+<td>Wired via the Mechanism 11 provenance graph and regenerated on the daily governance cadence</td>
+<td><strong>FULFILLED</strong></td>
+<td>FT §3.5; provenance INDEX</td>
+</tr>
+<tr>
+<td>PACK-5 — binder manifest excludes governance surfaces</td>
+<td>Pack G recuration added the registers, live-state, vision and governance sections</td>
+<td><strong>FULFILLED</strong></td>
+<td>binder-manifest §9–12</td>
+</tr>
+<tr>
+<td><em>(emergent — beyond any stated intent)</em></td>
+<td>Mechanism 11 provenance graph; the send-manifest single-signature closure-gate stack; the per-campaign rule register with lint enforcement; the golden-path replay spine</td>
+<td><strong>EXCEEDED</strong> — sophistication the vision never named</td>
+<td>SYSTEM_REGISTER</td>
+</tr>
+</tbody>
+</table>
+<h2>Tally</h2>
+<p><strong>FULFILLED 7 · EXCEEDED 3 · IN PROGRESS 4 · OPEN 2.</strong></p>
+<p>C4 is the one clean-fulfilled foundational commitment. <strong>C1 (unified-live wiring) and C3 (the empty attribute-history tables) remain the load-bearing partial gaps</strong> — the platform has built more than the vision named (the identity spine, the governance stack, the live send engine) while two original foundational commitments are still partial and openly marked so.</p>
+<h2>Refresh note (since the audit)</h2>
+<p>This ledger is reproduced from the 2026-09-08 accuracy audit and refreshed against the live register on the same date. The one material movement since the audit's own tally is PACK-3: Pack J's corrections landed the diagram-provenance rule and the stale-figure fixes, moving narrative-doc staleness from OPEN toward closed. The two commitments that remain genuinely open or partial (C1, C3, PACK-2) are unchanged, and are named as next moves in the tiers and the decision queue rather than treated as done.</p>
+<h2>Provenance</h2>
+<p><strong>Date:</strong> 8 September 2026. <strong>Primary source:</strong> <code>docs/audit/2026-09-08-cascade-accuracy/REPORT.md</code> (Additional Output 1). <strong>Live state:</strong> <code>docs/governance/observability/OPERATIONAL_STATE_CURRENT.md</code> (generated 2026-09-08) — cited for current volumes, never restated as permanent facts. <strong>Validation:</strong> Mechanism 6 (<code>scripts/governance/validate_synthesis_outputs.py</code>) — numeric currency, live-state citation, build-status discipline. <strong>Status:</strong> published cascade artifact; regenerated on the corrected manifest (Pack K).</p>
+<div class="footer">
+<p>Generated 2026-09-08 12:43 UTC by <code>scripts/synthesis/render_cascade_governance_section.py</code>. Cost: £0 (no LLM, pure inventory + linking).</p>
+</div>
+</div>
+</body>
+</html>
